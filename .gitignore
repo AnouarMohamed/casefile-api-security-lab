@@ -1,0 +1,28 @@
+# Build
+/target/
+/result
+
+# Nix / direnv
+.direnv/
+
+# AI agent configs
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.agent/
+.claude/
+.cursor/
+.cursorrules
+.aider*
+.github/copilot-instructions.md
+
+# Secrets & env
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Logs & temp
+*.log
+tmp/

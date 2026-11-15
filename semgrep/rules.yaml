@@ -1,0 +1,41 @@
+rules:
+  - id: rust-sql-injection-format-string
+    languages: [rust]
+    severity: ERROR
+    message: "Detected potential SQL injection: format! string interpolation used to construct SQL query instead of parameterized bindings."
+    pattern-either:
+      - pattern: |
+          sqlx::query!($FMT, ...)
+      - pattern: |
+          let $SQL = format!(...);
+          ...
+          sqlx::query(&$SQL)
+      - pattern: |
+          format!("SELECT ... {} ...", ...)
+
+  - id: rust-weak-sha256-password-hash
+    languages: [rust]
+    severity: WARNING
+    message: "Detected weak password hashing: using raw SHA-256 instead of a memory-hard key derivation function (e.g. Argon2id)."
+    pattern-either:
+      - pattern: |
+          Sha256::digest(...)
+      - pattern: |
+          sha2::Sha256::digest(...)
+
+  - id: rust-cors-permissive
+    languages: [rust]
+    severity: WARNING
+    message: "Detected overly permissive CORS policy: CorsLayer::permissive() allows all origins, headers, and methods."
+    pattern: |
+      CorsLayer::permissive()
+
+  - id: rust-exposed-debug-route
+    languages: [rust]
+    severity: ERROR
+    message: "Detected exposed diagnostic/debug endpoint in router configuration."
+    pattern-either:
+      - pattern: |
+          .route("/debug/config", ...)
+      - pattern: |
+          .route("/v0/notes", ...)
