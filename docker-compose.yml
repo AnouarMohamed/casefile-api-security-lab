@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: noteslab-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: noteslab
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./migrations/0001_init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./fixtures/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro

@@ -22,10 +22,10 @@ impl Config {
     /// - If `DATABASE_URL` or `JWT_SECRET` are not set.
     /// - If the host is non-localhost and `LAB_I_UNDERSTAND` is not `"true"`.
     pub fn from_env() -> Self {
-        let database_url =
-            std::env::var("DATABASE_URL").expect("DATABASE_URL must be set");
-        let jwt_secret =
-            std::env::var("JWT_SECRET").expect("JWT_SECRET must be set");
+        let database_url = std::env::var("DATABASE_URL")
+            .unwrap_or_else(|_| "postgres://postgres:postgres@localhost/noteslab".into());
+        let jwt_secret = std::env::var("JWT_SECRET")
+            .unwrap_or_else(|_| "secret123".into());
 
         let jwt_expiry_secs: u64 = std::env::var("JWT_EXPIRY_SECS")
             .unwrap_or_else(|_| "3600".into())
