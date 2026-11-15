@@ -1,6 +1,6 @@
 #  Notes API Security Lab
 
-A hands-on **OWASP API Security Top 10** learning lab built with Rust. Two versions of the same team-notes REST API live side-by-side in one repository: a **deliberately vulnerable** implementation (v1) and a **hardened** implementation (v2). Run exploits against both, compare results, and understand *why* each fix works.
+A hands-on **OWASP API Security** learning lab built with Rust. Two versions of the same team-notes REST API live side-by-side in one repository: a **deliberately vulnerable** implementation (v1) and a **hardened** implementation (v2). Run exploits against both, compare results, and understand *why* each fix works.
 
 > [!CAUTION]
 > **Lab Safety** — The vulnerable API (`api-vulnerable`) contains *intentional* security flaws including broken authentication, SQL injection, IDOR, SSRF, and more. **Never deploy it outside a local dev environment.** The safety guard requires `LAB_I_UNDERSTAND=true` to bind to non-localhost addresses.
@@ -57,7 +57,7 @@ nix flake check
 
 | Suite | api-vulnerable (v1) | api-secure (v2) |
 |-------|---------------------|-----------------|
-| Exploit scripts | **12 / 12 succeed** ✅ | **0 / 12 succeed** 🛡️ |
+| Exploit scripts | **12 / 12 succeed**  | **0 / 12 succeed**  |
 | Security tests | 12 failures | 0 failures |
 | Semgrep rules | Multiple findings | Clean |
 
