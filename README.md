@@ -1,4 +1,4 @@
-# 🔐 Notes API Security Lab
+#  Notes API Security Lab
 
 A hands-on **OWASP API Security Top 10** learning lab built with Rust. Two versions of the same team-notes REST API live side-by-side in one repository: a **deliberately vulnerable** implementation (v1) and a **hardened** implementation (v2). Run exploits against both, compare results, and understand *why* each fix works.
 
