@@ -1,0 +1,29 @@
+name: Casefile exam reproduction
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - name: Validate pinned Nix inputs and source
+        run: nix flake check --print-build-logs
+      - name: Rebuild and verify the complete exam
+        run: nix develop --command bash exam/reproduce.sh
+      - name: Upload observed evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: casefile-exam-evidence
+          path: reports/exam/
+          if-no-files-found: warn
+          retention-days: 14

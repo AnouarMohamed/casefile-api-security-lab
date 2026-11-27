@@ -74,10 +74,13 @@ def seed():
                 "INSERT INTO users VALUES (?, ?, ?, ?, ?, '')",
                 (user_id, username, salt, password_hash("demo-password", salt), role),
             )
-        db.execute(
-            "INSERT INTO reports VALUES (?, ?, ?, ?)",
-            ("r-001", "u-alice", "Synthetic incident R-001", "Training data: isolated report body."),
-        )
+        for number in range(1, 121):
+            report_id = f"r-{number:03d}"
+            db.execute(
+                "INSERT INTO reports VALUES (?, ?, ?, ?)",
+                (report_id, "u-alice", f"Synthetic incident {report_id.upper()}",
+                 "Training data: isolated report body."),
+            )
         db.execute("INSERT INTO grants VALUES ('r-001', 'u-bob')")
 
 
@@ -92,6 +95,10 @@ class Credentials(BaseModel):
 class ProfilePatch(BaseModel):
     bio: str | None = Field(default=None, max_length=240)
     role: str | None = None
+
+
+class ReportPatch(BaseModel):
+    title: str = Field(min_length=1, max_length=120)
 
 
 def audit(db, actor: str, action: str, resource: str, outcome: str):
@@ -154,7 +161,40 @@ def get_report(report_id: str, user=Depends(current_user)):
 
 @app.get("/users/me")
 def profile(user=Depends(current_user)):
-    return {"username": user["username"], "role": user["role"], "bio": user["bio"]}
+    result = {"username": user["username"], "role": user["role"], "bio": user["bio"]}
+    if MODE == "before":
+        result["password_hash"] = user["password_hash"]
+    return result
+
+
+@app.put("/reports/{report_id}")
+def update_report(report_id: str, body: ReportPatch, user=Depends(current_user)):
+    with connection() as db:
+        report = db.execute("SELECT * FROM reports WHERE id = ?", (report_id,)).fetchone()
+        if report is None:
+            raise HTTPException(404, "Report not found")
+        if MODE == "after" and report["owner_id"] != user["id"]:
+            audit(db, user["username"], "update_report", report_id, "denied")
+            db.commit()
+            raise HTTPException(403, "Only the owner can update this report")
+        db.execute("UPDATE reports SET title = ? WHERE id = ?", (body.title, report_id))
+        audit(db, user["username"], "update_report", report_id, "allowed")
+        return {"id": report_id, "title": body.title}
+
+
+@app.get("/reports")
+def list_reports(page: int = 1, per_page: int = 20, user=Depends(current_user)):
+    if page < 1 or per_page < 1:
+        raise HTTPException(422, "Pagination values must be positive")
+    effective_page_size = per_page if MODE == "before" else min(per_page, 50)
+    with connection() as db:
+        reports = db.execute(
+            "SELECT id, title FROM reports WHERE owner_id = ? OR id IN "
+            "(SELECT report_id FROM grants WHERE user_id = ?) ORDER BY id LIMIT ? OFFSET ?",
+            (user["id"], user["id"], effective_page_size, (page - 1) * effective_page_size),
+        ).fetchall()
+        return {"page": page, "per_page": effective_page_size,
+                "data": [dict(report) for report in reports]}
 
 
 @app.patch("/users/me")

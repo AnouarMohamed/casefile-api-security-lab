@@ -1,0 +1,21 @@
+meta {
+  name: 09 Login as owner
+  type: http
+  seq: 9
+}
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+body:json {
+  {"username":"alice","password":"demo-password"}
+}
+script:post-response {
+  bru.setVar("aliceToken", res.getBody().access_token);
+}
+tests {
+  test("owner account authenticates", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

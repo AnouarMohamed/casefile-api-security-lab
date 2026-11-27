@@ -1,0 +1,12 @@
+{
+  "name": "casefile-evidence-tools",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "devDependencies": {
+    "@usebruno/cli": "4.4.0",
+    "playwright": "1.60.0"
+  }
+}

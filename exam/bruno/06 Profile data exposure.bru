@@ -1,0 +1,20 @@
+meta {
+  name: 06 Profile data exposure
+  type: http
+  seq: 6
+}
+get {
+  url: {{baseUrl}}/users/me
+  body: none
+  auth: none
+}
+headers {
+  Authorization: Bearer {{eveToken}}
+}
+tests {
+  test("profile field exposure follows selected environment", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(Object.prototype.hasOwnProperty.call(res.getBody(), "password_hash"))
+      .to.equal(bru.getEnvVar("expectedProfileHash") === "true");
+  });
+}

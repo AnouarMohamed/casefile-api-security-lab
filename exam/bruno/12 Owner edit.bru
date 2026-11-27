@@ -1,0 +1,22 @@
+meta {
+  name: 12 Owner edit
+  type: http
+  seq: 12
+}
+put {
+  url: {{baseUrl}}/reports/r-001
+  body: json
+  auth: none
+}
+headers {
+  Authorization: Bearer {{aliceToken}}
+}
+body:json {
+  {"title":"Owner revision"}
+}
+tests {
+  test("owner edit remains available", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().title).to.equal("Owner revision");
+  });
+}

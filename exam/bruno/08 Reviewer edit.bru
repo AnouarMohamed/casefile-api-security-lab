@@ -1,0 +1,21 @@
+meta {
+  name: 08 Reviewer edit
+  type: http
+  seq: 8
+}
+put {
+  url: {{baseUrl}}/reports/r-001
+  body: json
+  auth: none
+}
+headers {
+  Authorization: Bearer {{bobToken}}
+}
+body:json {
+  {"title":"Reviewer overwrite"}
+}
+tests {
+  test("write authorization follows selected environment", function () {
+    expect(res.getStatus()).to.equal(Number(bru.getEnvVar("expectedReviewerStatus")));
+  });
+}

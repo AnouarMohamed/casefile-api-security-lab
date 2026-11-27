@@ -1,26 +1,26 @@
-# Delivery plan and evidence criteria
+# Exam delivery plan and acceptance criteria
 
-## 1. Exam narrative
+## Narrative
 
-Use a synthetic incident report and four identities to explain three authorization boundaries. The report owner and granted reviewer are legitimate clients. An unrelated investigator probes object, function, and property access.
+Use four identities and 120 synthetic incident reports to explain six findings. The jury can inspect a before/after matrix, response evidence, stored-state checks, and the source of each fix.
 
-## 2. Implementation
+## Implementation
 
-Build one Python FastAPI implementation with explicit `before` and `after` policies. Start each policy in its own Docker Compose service and database volume. Keep network access on host loopback ports.
+Run the same Python API contract in two Docker containers with isolated SQLite volumes. Keep services on host loopback. Seed a private report, a read-only reviewer grant, and enough reports to measure the page-size limit.
 
-## 3. Reproducible comparison
+## Verification
 
-Run identical requests against each service after a fixture reset. Check HTTP status, response contents, persisted role, legitimate operations, and denied-action audit entries. Fail the command on any unexpected result.
+Start from empty Casefile volumes. Test six baseline failures and six hardened controls. Test the owner, reviewer, administrator, bio update, owner edit, normal page, and denied-action audit events. Fail on unexpected results or missing services.
 
-## 4. Presentation artifacts
+## Reproduction and evidence
 
-Commit a Bruno collection and two environments. Generate machine-readable JSON and a browser-ready HTML report from the actual responses. Capture screenshots only after opening the generated report and live API documentation in a browser.
+Pin Nix inputs, Docker base digest, Python package hashes, and Node package versions. Run the complete path through `exam/reproduce.sh` locally and in GitHub Actions. Generate the HTTP evidence, HTML comparison, sanitized Bruno outcomes, real Chromium screenshots, and SHA-256 manifest from that run.
 
 ## Acceptance
 
-- Both Docker services healthy after clean reset.
-- Three baseline policy failures demonstrated by observed responses.
-- Three hardened policy checks verified by observed responses or persisted state.
-- Owner, reviewer, administrator, and profile bio workflows pass.
-- Hardened denial events appear in the audit trail.
-- JSON, HTML, and screenshots correspond to a real run and identify its commit.
+- Both services become healthy after a clean reset.
+- All six baseline findings and six hardened outcomes are observed.
+- Legitimate operations preserve their expected behavior.
+- Bruno passes in both environments.
+- The report, screenshots, and manifest correspond to one completed run.
+- CI executes the same command and uploads the evidence bundle.

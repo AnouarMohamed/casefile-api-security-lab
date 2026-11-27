@@ -1,0 +1,19 @@
+meta {
+  name: 11 Normal page
+  type: http
+  seq: 11
+}
+get {
+  url: {{baseUrl}}/reports?page=1&per_page=20
+  body: none
+  auth: none
+}
+headers {
+  Authorization: Bearer {{aliceToken}}
+}
+tests {
+  test("normal page remains available", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().data.length).to.equal(20);
+  });
+}

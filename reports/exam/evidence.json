@@ -1,7 +1,8 @@
 {
-  "timestamp": "2026-11-27T14:33:11.679077+00:00",
-  "commit": "528e538",
-  "environment": "Linux-7.3.4-100.fc43.x86_64-x86_64-with-glibc2.42",
+  "timestamp": "2026-11-27T15:24:40.897336+00:00",
+  "commit": "61eb41c",
+  "working_tree": "modified",
+  "environment": "Linux-7.3.4-100.fc43.x86_64-x86_64-with-glibc2.40",
   "targets": {
     "before": "http://127.0.0.1:18080",
     "after": "http://127.0.0.1:18081"
@@ -48,6 +49,50 @@
         "detail": "API1 object authorization"
       },
       {
+        "id": "F04",
+        "label": "Read-only reviewer edits a report",
+        "status": 200,
+        "body": {
+          "id": "r-001",
+          "title": "Reviewer overwrite"
+        },
+        "passed": true,
+        "detail": "API1 write authorization; stored title = Reviewer overwrite"
+      },
+      {
+        "id": "L06",
+        "label": "Owner edits own report",
+        "status": 200,
+        "body": {
+          "id": "r-001",
+          "title": "Owner revision"
+        },
+        "passed": true,
+        "detail": "Legitimate write persists"
+      },
+      {
+        "id": "F06",
+        "label": "Large page request",
+        "status": 200,
+        "body": {
+          "per_page": 5000,
+          "returned": 120
+        },
+        "passed": true,
+        "detail": "API4 page size limit; returned = 120, effective size = 5000"
+      },
+      {
+        "id": "L07",
+        "label": "Normal page remains available",
+        "status": 200,
+        "body": {
+          "per_page": 20,
+          "returned": 20
+        },
+        "passed": true,
+        "detail": "Legitimate pagination"
+      },
+      {
         "id": "L03",
         "label": "Admin exports report index",
         "status": 200,
@@ -55,7 +100,602 @@
           {
             "id": "r-001",
             "owner_id": "u-alice",
-            "title": "Synthetic incident R-001"
+            "title": "Owner revision"
+          },
+          {
+            "id": "r-002",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-002"
+          },
+          {
+            "id": "r-003",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-003"
+          },
+          {
+            "id": "r-004",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-004"
+          },
+          {
+            "id": "r-005",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-005"
+          },
+          {
+            "id": "r-006",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-006"
+          },
+          {
+            "id": "r-007",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-007"
+          },
+          {
+            "id": "r-008",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-008"
+          },
+          {
+            "id": "r-009",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-009"
+          },
+          {
+            "id": "r-010",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-010"
+          },
+          {
+            "id": "r-011",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-011"
+          },
+          {
+            "id": "r-012",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-012"
+          },
+          {
+            "id": "r-013",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-013"
+          },
+          {
+            "id": "r-014",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-014"
+          },
+          {
+            "id": "r-015",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-015"
+          },
+          {
+            "id": "r-016",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-016"
+          },
+          {
+            "id": "r-017",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-017"
+          },
+          {
+            "id": "r-018",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-018"
+          },
+          {
+            "id": "r-019",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-019"
+          },
+          {
+            "id": "r-020",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-020"
+          },
+          {
+            "id": "r-021",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-021"
+          },
+          {
+            "id": "r-022",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-022"
+          },
+          {
+            "id": "r-023",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-023"
+          },
+          {
+            "id": "r-024",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-024"
+          },
+          {
+            "id": "r-025",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-025"
+          },
+          {
+            "id": "r-026",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-026"
+          },
+          {
+            "id": "r-027",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-027"
+          },
+          {
+            "id": "r-028",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-028"
+          },
+          {
+            "id": "r-029",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-029"
+          },
+          {
+            "id": "r-030",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-030"
+          },
+          {
+            "id": "r-031",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-031"
+          },
+          {
+            "id": "r-032",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-032"
+          },
+          {
+            "id": "r-033",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-033"
+          },
+          {
+            "id": "r-034",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-034"
+          },
+          {
+            "id": "r-035",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-035"
+          },
+          {
+            "id": "r-036",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-036"
+          },
+          {
+            "id": "r-037",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-037"
+          },
+          {
+            "id": "r-038",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-038"
+          },
+          {
+            "id": "r-039",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-039"
+          },
+          {
+            "id": "r-040",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-040"
+          },
+          {
+            "id": "r-041",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-041"
+          },
+          {
+            "id": "r-042",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-042"
+          },
+          {
+            "id": "r-043",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-043"
+          },
+          {
+            "id": "r-044",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-044"
+          },
+          {
+            "id": "r-045",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-045"
+          },
+          {
+            "id": "r-046",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-046"
+          },
+          {
+            "id": "r-047",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-047"
+          },
+          {
+            "id": "r-048",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-048"
+          },
+          {
+            "id": "r-049",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-049"
+          },
+          {
+            "id": "r-050",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-050"
+          },
+          {
+            "id": "r-051",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-051"
+          },
+          {
+            "id": "r-052",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-052"
+          },
+          {
+            "id": "r-053",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-053"
+          },
+          {
+            "id": "r-054",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-054"
+          },
+          {
+            "id": "r-055",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-055"
+          },
+          {
+            "id": "r-056",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-056"
+          },
+          {
+            "id": "r-057",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-057"
+          },
+          {
+            "id": "r-058",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-058"
+          },
+          {
+            "id": "r-059",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-059"
+          },
+          {
+            "id": "r-060",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-060"
+          },
+          {
+            "id": "r-061",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-061"
+          },
+          {
+            "id": "r-062",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-062"
+          },
+          {
+            "id": "r-063",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-063"
+          },
+          {
+            "id": "r-064",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-064"
+          },
+          {
+            "id": "r-065",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-065"
+          },
+          {
+            "id": "r-066",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-066"
+          },
+          {
+            "id": "r-067",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-067"
+          },
+          {
+            "id": "r-068",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-068"
+          },
+          {
+            "id": "r-069",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-069"
+          },
+          {
+            "id": "r-070",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-070"
+          },
+          {
+            "id": "r-071",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-071"
+          },
+          {
+            "id": "r-072",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-072"
+          },
+          {
+            "id": "r-073",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-073"
+          },
+          {
+            "id": "r-074",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-074"
+          },
+          {
+            "id": "r-075",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-075"
+          },
+          {
+            "id": "r-076",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-076"
+          },
+          {
+            "id": "r-077",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-077"
+          },
+          {
+            "id": "r-078",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-078"
+          },
+          {
+            "id": "r-079",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-079"
+          },
+          {
+            "id": "r-080",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-080"
+          },
+          {
+            "id": "r-081",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-081"
+          },
+          {
+            "id": "r-082",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-082"
+          },
+          {
+            "id": "r-083",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-083"
+          },
+          {
+            "id": "r-084",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-084"
+          },
+          {
+            "id": "r-085",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-085"
+          },
+          {
+            "id": "r-086",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-086"
+          },
+          {
+            "id": "r-087",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-087"
+          },
+          {
+            "id": "r-088",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-088"
+          },
+          {
+            "id": "r-089",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-089"
+          },
+          {
+            "id": "r-090",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-090"
+          },
+          {
+            "id": "r-091",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-091"
+          },
+          {
+            "id": "r-092",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-092"
+          },
+          {
+            "id": "r-093",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-093"
+          },
+          {
+            "id": "r-094",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-094"
+          },
+          {
+            "id": "r-095",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-095"
+          },
+          {
+            "id": "r-096",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-096"
+          },
+          {
+            "id": "r-097",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-097"
+          },
+          {
+            "id": "r-098",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-098"
+          },
+          {
+            "id": "r-099",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-099"
+          },
+          {
+            "id": "r-100",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-100"
+          },
+          {
+            "id": "r-101",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-101"
+          },
+          {
+            "id": "r-102",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-102"
+          },
+          {
+            "id": "r-103",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-103"
+          },
+          {
+            "id": "r-104",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-104"
+          },
+          {
+            "id": "r-105",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-105"
+          },
+          {
+            "id": "r-106",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-106"
+          },
+          {
+            "id": "r-107",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-107"
+          },
+          {
+            "id": "r-108",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-108"
+          },
+          {
+            "id": "r-109",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-109"
+          },
+          {
+            "id": "r-110",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-110"
+          },
+          {
+            "id": "r-111",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-111"
+          },
+          {
+            "id": "r-112",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-112"
+          },
+          {
+            "id": "r-113",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-113"
+          },
+          {
+            "id": "r-114",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-114"
+          },
+          {
+            "id": "r-115",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-115"
+          },
+          {
+            "id": "r-116",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-116"
+          },
+          {
+            "id": "r-117",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-117"
+          },
+          {
+            "id": "r-118",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-118"
+          },
+          {
+            "id": "r-119",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-119"
+          },
+          {
+            "id": "r-120",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-120"
           }
         ],
         "passed": true,
@@ -69,11 +709,622 @@
           {
             "id": "r-001",
             "owner_id": "u-alice",
-            "title": "Synthetic incident R-001"
+            "title": "Owner revision"
+          },
+          {
+            "id": "r-002",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-002"
+          },
+          {
+            "id": "r-003",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-003"
+          },
+          {
+            "id": "r-004",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-004"
+          },
+          {
+            "id": "r-005",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-005"
+          },
+          {
+            "id": "r-006",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-006"
+          },
+          {
+            "id": "r-007",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-007"
+          },
+          {
+            "id": "r-008",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-008"
+          },
+          {
+            "id": "r-009",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-009"
+          },
+          {
+            "id": "r-010",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-010"
+          },
+          {
+            "id": "r-011",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-011"
+          },
+          {
+            "id": "r-012",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-012"
+          },
+          {
+            "id": "r-013",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-013"
+          },
+          {
+            "id": "r-014",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-014"
+          },
+          {
+            "id": "r-015",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-015"
+          },
+          {
+            "id": "r-016",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-016"
+          },
+          {
+            "id": "r-017",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-017"
+          },
+          {
+            "id": "r-018",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-018"
+          },
+          {
+            "id": "r-019",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-019"
+          },
+          {
+            "id": "r-020",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-020"
+          },
+          {
+            "id": "r-021",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-021"
+          },
+          {
+            "id": "r-022",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-022"
+          },
+          {
+            "id": "r-023",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-023"
+          },
+          {
+            "id": "r-024",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-024"
+          },
+          {
+            "id": "r-025",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-025"
+          },
+          {
+            "id": "r-026",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-026"
+          },
+          {
+            "id": "r-027",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-027"
+          },
+          {
+            "id": "r-028",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-028"
+          },
+          {
+            "id": "r-029",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-029"
+          },
+          {
+            "id": "r-030",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-030"
+          },
+          {
+            "id": "r-031",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-031"
+          },
+          {
+            "id": "r-032",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-032"
+          },
+          {
+            "id": "r-033",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-033"
+          },
+          {
+            "id": "r-034",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-034"
+          },
+          {
+            "id": "r-035",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-035"
+          },
+          {
+            "id": "r-036",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-036"
+          },
+          {
+            "id": "r-037",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-037"
+          },
+          {
+            "id": "r-038",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-038"
+          },
+          {
+            "id": "r-039",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-039"
+          },
+          {
+            "id": "r-040",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-040"
+          },
+          {
+            "id": "r-041",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-041"
+          },
+          {
+            "id": "r-042",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-042"
+          },
+          {
+            "id": "r-043",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-043"
+          },
+          {
+            "id": "r-044",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-044"
+          },
+          {
+            "id": "r-045",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-045"
+          },
+          {
+            "id": "r-046",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-046"
+          },
+          {
+            "id": "r-047",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-047"
+          },
+          {
+            "id": "r-048",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-048"
+          },
+          {
+            "id": "r-049",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-049"
+          },
+          {
+            "id": "r-050",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-050"
+          },
+          {
+            "id": "r-051",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-051"
+          },
+          {
+            "id": "r-052",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-052"
+          },
+          {
+            "id": "r-053",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-053"
+          },
+          {
+            "id": "r-054",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-054"
+          },
+          {
+            "id": "r-055",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-055"
+          },
+          {
+            "id": "r-056",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-056"
+          },
+          {
+            "id": "r-057",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-057"
+          },
+          {
+            "id": "r-058",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-058"
+          },
+          {
+            "id": "r-059",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-059"
+          },
+          {
+            "id": "r-060",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-060"
+          },
+          {
+            "id": "r-061",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-061"
+          },
+          {
+            "id": "r-062",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-062"
+          },
+          {
+            "id": "r-063",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-063"
+          },
+          {
+            "id": "r-064",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-064"
+          },
+          {
+            "id": "r-065",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-065"
+          },
+          {
+            "id": "r-066",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-066"
+          },
+          {
+            "id": "r-067",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-067"
+          },
+          {
+            "id": "r-068",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-068"
+          },
+          {
+            "id": "r-069",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-069"
+          },
+          {
+            "id": "r-070",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-070"
+          },
+          {
+            "id": "r-071",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-071"
+          },
+          {
+            "id": "r-072",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-072"
+          },
+          {
+            "id": "r-073",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-073"
+          },
+          {
+            "id": "r-074",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-074"
+          },
+          {
+            "id": "r-075",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-075"
+          },
+          {
+            "id": "r-076",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-076"
+          },
+          {
+            "id": "r-077",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-077"
+          },
+          {
+            "id": "r-078",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-078"
+          },
+          {
+            "id": "r-079",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-079"
+          },
+          {
+            "id": "r-080",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-080"
+          },
+          {
+            "id": "r-081",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-081"
+          },
+          {
+            "id": "r-082",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-082"
+          },
+          {
+            "id": "r-083",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-083"
+          },
+          {
+            "id": "r-084",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-084"
+          },
+          {
+            "id": "r-085",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-085"
+          },
+          {
+            "id": "r-086",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-086"
+          },
+          {
+            "id": "r-087",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-087"
+          },
+          {
+            "id": "r-088",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-088"
+          },
+          {
+            "id": "r-089",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-089"
+          },
+          {
+            "id": "r-090",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-090"
+          },
+          {
+            "id": "r-091",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-091"
+          },
+          {
+            "id": "r-092",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-092"
+          },
+          {
+            "id": "r-093",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-093"
+          },
+          {
+            "id": "r-094",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-094"
+          },
+          {
+            "id": "r-095",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-095"
+          },
+          {
+            "id": "r-096",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-096"
+          },
+          {
+            "id": "r-097",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-097"
+          },
+          {
+            "id": "r-098",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-098"
+          },
+          {
+            "id": "r-099",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-099"
+          },
+          {
+            "id": "r-100",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-100"
+          },
+          {
+            "id": "r-101",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-101"
+          },
+          {
+            "id": "r-102",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-102"
+          },
+          {
+            "id": "r-103",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-103"
+          },
+          {
+            "id": "r-104",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-104"
+          },
+          {
+            "id": "r-105",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-105"
+          },
+          {
+            "id": "r-106",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-106"
+          },
+          {
+            "id": "r-107",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-107"
+          },
+          {
+            "id": "r-108",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-108"
+          },
+          {
+            "id": "r-109",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-109"
+          },
+          {
+            "id": "r-110",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-110"
+          },
+          {
+            "id": "r-111",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-111"
+          },
+          {
+            "id": "r-112",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-112"
+          },
+          {
+            "id": "r-113",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-113"
+          },
+          {
+            "id": "r-114",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-114"
+          },
+          {
+            "id": "r-115",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-115"
+          },
+          {
+            "id": "r-116",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-116"
+          },
+          {
+            "id": "r-117",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-117"
+          },
+          {
+            "id": "r-118",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-118"
+          },
+          {
+            "id": "r-119",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-119"
+          },
+          {
+            "id": "r-120",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-120"
           }
         ],
         "passed": true,
         "detail": "API5 function authorization"
+      },
+      {
+        "id": "F05",
+        "label": "Profile exposes password hash",
+        "status": 200,
+        "body": {
+          "password_hash_present": true,
+          "keys": [
+            "bio",
+            "password_hash",
+            "role",
+            "username"
+          ]
+        },
+        "passed": true,
+        "detail": "API3 sensitive field exposure; hash field present = True"
       },
       {
         "id": "F03",
@@ -94,7 +1345,8 @@
         "body": {
           "username": "eve",
           "role": "admin",
-          "bio": "Exam verification"
+          "bio": "Exam verification",
+          "password_hash": "e7b8bba3f9139042fc79ffb05555c6c5a81899827999ed1451a19fddd4b42f75"
         },
         "passed": true,
         "detail": "Legitimate operation"
@@ -138,6 +1390,49 @@
         "detail": "API1 object authorization"
       },
       {
+        "id": "F04",
+        "label": "Read-only reviewer edits a report",
+        "status": 403,
+        "body": {
+          "detail": "Only the owner can update this report"
+        },
+        "passed": true,
+        "detail": "API1 write authorization; stored title = Synthetic incident R-001"
+      },
+      {
+        "id": "L06",
+        "label": "Owner edits own report",
+        "status": 200,
+        "body": {
+          "id": "r-001",
+          "title": "Owner revision"
+        },
+        "passed": true,
+        "detail": "Legitimate write persists"
+      },
+      {
+        "id": "F06",
+        "label": "Large page request",
+        "status": 200,
+        "body": {
+          "per_page": 50,
+          "returned": 50
+        },
+        "passed": true,
+        "detail": "API4 page size limit; returned = 50, effective size = 50"
+      },
+      {
+        "id": "L07",
+        "label": "Normal page remains available",
+        "status": 200,
+        "body": {
+          "per_page": 20,
+          "returned": 20
+        },
+        "passed": true,
+        "detail": "Legitimate pagination"
+      },
+      {
         "id": "L03",
         "label": "Admin exports report index",
         "status": 200,
@@ -145,7 +1440,602 @@
           {
             "id": "r-001",
             "owner_id": "u-alice",
-            "title": "Synthetic incident R-001"
+            "title": "Owner revision"
+          },
+          {
+            "id": "r-002",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-002"
+          },
+          {
+            "id": "r-003",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-003"
+          },
+          {
+            "id": "r-004",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-004"
+          },
+          {
+            "id": "r-005",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-005"
+          },
+          {
+            "id": "r-006",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-006"
+          },
+          {
+            "id": "r-007",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-007"
+          },
+          {
+            "id": "r-008",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-008"
+          },
+          {
+            "id": "r-009",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-009"
+          },
+          {
+            "id": "r-010",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-010"
+          },
+          {
+            "id": "r-011",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-011"
+          },
+          {
+            "id": "r-012",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-012"
+          },
+          {
+            "id": "r-013",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-013"
+          },
+          {
+            "id": "r-014",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-014"
+          },
+          {
+            "id": "r-015",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-015"
+          },
+          {
+            "id": "r-016",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-016"
+          },
+          {
+            "id": "r-017",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-017"
+          },
+          {
+            "id": "r-018",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-018"
+          },
+          {
+            "id": "r-019",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-019"
+          },
+          {
+            "id": "r-020",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-020"
+          },
+          {
+            "id": "r-021",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-021"
+          },
+          {
+            "id": "r-022",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-022"
+          },
+          {
+            "id": "r-023",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-023"
+          },
+          {
+            "id": "r-024",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-024"
+          },
+          {
+            "id": "r-025",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-025"
+          },
+          {
+            "id": "r-026",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-026"
+          },
+          {
+            "id": "r-027",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-027"
+          },
+          {
+            "id": "r-028",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-028"
+          },
+          {
+            "id": "r-029",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-029"
+          },
+          {
+            "id": "r-030",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-030"
+          },
+          {
+            "id": "r-031",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-031"
+          },
+          {
+            "id": "r-032",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-032"
+          },
+          {
+            "id": "r-033",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-033"
+          },
+          {
+            "id": "r-034",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-034"
+          },
+          {
+            "id": "r-035",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-035"
+          },
+          {
+            "id": "r-036",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-036"
+          },
+          {
+            "id": "r-037",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-037"
+          },
+          {
+            "id": "r-038",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-038"
+          },
+          {
+            "id": "r-039",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-039"
+          },
+          {
+            "id": "r-040",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-040"
+          },
+          {
+            "id": "r-041",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-041"
+          },
+          {
+            "id": "r-042",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-042"
+          },
+          {
+            "id": "r-043",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-043"
+          },
+          {
+            "id": "r-044",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-044"
+          },
+          {
+            "id": "r-045",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-045"
+          },
+          {
+            "id": "r-046",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-046"
+          },
+          {
+            "id": "r-047",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-047"
+          },
+          {
+            "id": "r-048",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-048"
+          },
+          {
+            "id": "r-049",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-049"
+          },
+          {
+            "id": "r-050",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-050"
+          },
+          {
+            "id": "r-051",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-051"
+          },
+          {
+            "id": "r-052",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-052"
+          },
+          {
+            "id": "r-053",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-053"
+          },
+          {
+            "id": "r-054",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-054"
+          },
+          {
+            "id": "r-055",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-055"
+          },
+          {
+            "id": "r-056",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-056"
+          },
+          {
+            "id": "r-057",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-057"
+          },
+          {
+            "id": "r-058",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-058"
+          },
+          {
+            "id": "r-059",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-059"
+          },
+          {
+            "id": "r-060",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-060"
+          },
+          {
+            "id": "r-061",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-061"
+          },
+          {
+            "id": "r-062",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-062"
+          },
+          {
+            "id": "r-063",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-063"
+          },
+          {
+            "id": "r-064",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-064"
+          },
+          {
+            "id": "r-065",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-065"
+          },
+          {
+            "id": "r-066",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-066"
+          },
+          {
+            "id": "r-067",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-067"
+          },
+          {
+            "id": "r-068",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-068"
+          },
+          {
+            "id": "r-069",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-069"
+          },
+          {
+            "id": "r-070",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-070"
+          },
+          {
+            "id": "r-071",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-071"
+          },
+          {
+            "id": "r-072",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-072"
+          },
+          {
+            "id": "r-073",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-073"
+          },
+          {
+            "id": "r-074",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-074"
+          },
+          {
+            "id": "r-075",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-075"
+          },
+          {
+            "id": "r-076",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-076"
+          },
+          {
+            "id": "r-077",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-077"
+          },
+          {
+            "id": "r-078",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-078"
+          },
+          {
+            "id": "r-079",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-079"
+          },
+          {
+            "id": "r-080",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-080"
+          },
+          {
+            "id": "r-081",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-081"
+          },
+          {
+            "id": "r-082",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-082"
+          },
+          {
+            "id": "r-083",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-083"
+          },
+          {
+            "id": "r-084",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-084"
+          },
+          {
+            "id": "r-085",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-085"
+          },
+          {
+            "id": "r-086",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-086"
+          },
+          {
+            "id": "r-087",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-087"
+          },
+          {
+            "id": "r-088",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-088"
+          },
+          {
+            "id": "r-089",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-089"
+          },
+          {
+            "id": "r-090",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-090"
+          },
+          {
+            "id": "r-091",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-091"
+          },
+          {
+            "id": "r-092",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-092"
+          },
+          {
+            "id": "r-093",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-093"
+          },
+          {
+            "id": "r-094",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-094"
+          },
+          {
+            "id": "r-095",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-095"
+          },
+          {
+            "id": "r-096",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-096"
+          },
+          {
+            "id": "r-097",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-097"
+          },
+          {
+            "id": "r-098",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-098"
+          },
+          {
+            "id": "r-099",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-099"
+          },
+          {
+            "id": "r-100",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-100"
+          },
+          {
+            "id": "r-101",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-101"
+          },
+          {
+            "id": "r-102",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-102"
+          },
+          {
+            "id": "r-103",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-103"
+          },
+          {
+            "id": "r-104",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-104"
+          },
+          {
+            "id": "r-105",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-105"
+          },
+          {
+            "id": "r-106",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-106"
+          },
+          {
+            "id": "r-107",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-107"
+          },
+          {
+            "id": "r-108",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-108"
+          },
+          {
+            "id": "r-109",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-109"
+          },
+          {
+            "id": "r-110",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-110"
+          },
+          {
+            "id": "r-111",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-111"
+          },
+          {
+            "id": "r-112",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-112"
+          },
+          {
+            "id": "r-113",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-113"
+          },
+          {
+            "id": "r-114",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-114"
+          },
+          {
+            "id": "r-115",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-115"
+          },
+          {
+            "id": "r-116",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-116"
+          },
+          {
+            "id": "r-117",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-117"
+          },
+          {
+            "id": "r-118",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-118"
+          },
+          {
+            "id": "r-119",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-119"
+          },
+          {
+            "id": "r-120",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-120"
           }
         ],
         "passed": true,
@@ -160,6 +2050,21 @@
         },
         "passed": true,
         "detail": "API5 function authorization"
+      },
+      {
+        "id": "F05",
+        "label": "Profile exposes password hash",
+        "status": 200,
+        "body": {
+          "password_hash_present": false,
+          "keys": [
+            "bio",
+            "role",
+            "username"
+          ]
+        },
+        "passed": true,
+        "detail": "API3 sensitive field exposure; hash field present = False"
       },
       {
         "id": "F03",
@@ -191,84 +2096,77 @@
         "status": 200,
         "body": [
           {
-            "at": "2026-11-27T14:31:40.417093+00:00",
+            "at": "2026-11-27T15:24:40.549239+00:00",
+            "actor": "alice",
+            "action": "update_report",
+            "resource": "r-001",
+            "outcome": "allowed"
+          },
+          {
+            "at": "2026-11-27T15:24:40.571382+00:00",
             "actor": "alice",
             "action": "read_report",
             "resource": "r-001",
             "outcome": "allowed"
           },
           {
-            "at": "2026-11-27T14:31:40.450489+00:00",
+            "at": "2026-11-27T15:24:40.592109+00:00",
             "actor": "bob",
             "action": "read_report",
             "resource": "r-001",
             "outcome": "allowed"
           },
           {
-            "at": "2026-11-27T14:31:40.478360+00:00",
+            "at": "2026-11-27T15:24:40.621385+00:00",
             "actor": "eve",
             "action": "read_report",
             "resource": "r-001",
             "outcome": "denied"
           },
           {
-            "at": "2026-11-27T14:31:40.504515+00:00",
-            "actor": "admin",
-            "action": "export_reports",
-            "resource": "all",
-            "outcome": "allowed"
-          },
-          {
-            "at": "2026-11-27T14:31:40.532267+00:00",
-            "actor": "eve",
-            "action": "export_reports",
-            "resource": "all",
+            "at": "2026-11-27T15:24:40.639989+00:00",
+            "actor": "bob",
+            "action": "update_report",
+            "resource": "r-001",
             "outcome": "denied"
           },
           {
-            "at": "2026-11-27T14:31:40.563226+00:00",
-            "actor": "eve",
-            "action": "change_role",
-            "resource": "u-eve",
-            "outcome": "denied"
-          },
-          {
-            "at": "2026-11-27T14:33:11.177033+00:00",
+            "at": "2026-11-27T15:24:40.660120+00:00",
             "actor": "alice",
             "action": "read_report",
             "resource": "r-001",
             "outcome": "allowed"
           },
           {
-            "at": "2026-11-27T14:33:11.246416+00:00",
-            "actor": "bob",
+            "at": "2026-11-27T15:24:40.681352+00:00",
+            "actor": "alice",
+            "action": "update_report",
+            "resource": "r-001",
+            "outcome": "allowed"
+          },
+          {
+            "at": "2026-11-27T15:24:40.702910+00:00",
+            "actor": "alice",
             "action": "read_report",
             "resource": "r-001",
             "outcome": "allowed"
           },
           {
-            "at": "2026-11-27T14:33:11.315833+00:00",
-            "actor": "eve",
-            "action": "read_report",
-            "resource": "r-001",
-            "outcome": "denied"
-          },
-          {
-            "at": "2026-11-27T14:33:11.358169+00:00",
+            "at": "2026-11-27T15:24:40.755968+00:00",
             "actor": "admin",
             "action": "export_reports",
             "resource": "all",
             "outcome": "allowed"
           },
           {
-            "at": "2026-11-27T14:33:11.404563+00:00",
+            "at": "2026-11-27T15:24:40.785450+00:00",
             "actor": "eve",
             "action": "export_reports",
             "resource": "all",
             "outcome": "denied"
           },
           {
-            "at": "2026-11-27T14:33:11.498918+00:00",
+            "at": "2026-11-27T15:24:40.822024+00:00",
             "actor": "eve",
             "action": "change_role",
             "resource": "u-eve",
@@ -281,7 +2179,7 @@
     ]
   },
   "summary": {
-    "passed": 15,
-    "total": 15
+    "passed": 25,
+    "total": 25
   }
 }

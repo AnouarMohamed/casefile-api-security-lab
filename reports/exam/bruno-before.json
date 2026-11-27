@@ -60,6 +60,90 @@
         }
       ],
       "error": null
+    },
+    {
+      "name": "06 Profile data exposure",
+      "status": "pass",
+      "http_status": 200,
+      "tests": [
+        {
+          "description": "profile field exposure follows selected environment",
+          "status": "pass"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "07 Login as reviewer",
+      "status": "pass",
+      "http_status": 200,
+      "tests": [
+        {
+          "description": "reviewer account authenticates",
+          "status": "pass"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "08 Reviewer edit",
+      "status": "pass",
+      "http_status": 200,
+      "tests": [
+        {
+          "description": "write authorization follows selected environment",
+          "status": "pass"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "09 Login as owner",
+      "status": "pass",
+      "http_status": 200,
+      "tests": [
+        {
+          "description": "owner account authenticates",
+          "status": "pass"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "10 Large page",
+      "status": "pass",
+      "http_status": 200,
+      "tests": [
+        {
+          "description": "page bound follows selected environment",
+          "status": "pass"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "11 Normal page",
+      "status": "pass",
+      "http_status": 200,
+      "tests": [
+        {
+          "description": "normal page remains available",
+          "status": "pass"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "12 Owner edit",
+      "status": "pass",
+      "http_status": 200,
+      "tests": [
+        {
+          "description": "owner edit remains available",
+          "status": "pass"
+        }
+      ],
+      "error": null
     }
   ]
 }

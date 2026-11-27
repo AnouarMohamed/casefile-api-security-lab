@@ -1,49 +1,62 @@
-# Rapport d'analyse et de sécurisation
+# Analyse et sécurisation de l'API Casefile
 
-## Périmètre et méthode
+## Résumé
 
-Le système étudié est une API REST Python de gestion de rapports d'incident synthétiques. Les deux services Docker exécutent le même code avec deux politiques d'autorisation explicitement différentes et des volumes SQLite distincts. Le jeu initial contient quatre utilisateurs, un rapport privé et un droit de lecture attribué au relecteur. Le script `exam/run.sh` réinitialise ces volumes avant chaque comparaison complète.
+Casefile est une API REST Python qui gère des rapports d'incident synthétiques. Deux conteneurs exécutent le même contrat avec des politiques distinctes. Le service `before` expose volontairement six défauts. Le service `after` applique les contrôles correspondants. Les données et les identités sont locales au laboratoire.
 
-Les résultats ci-dessous correspondent à l'exécution enregistrée dans [`reports/exam/evidence.json`](../reports/exam/evidence.json). Le script `exam/compare.py` envoie les requêtes HTTP réelles, valide les réponses et renvoie un code d'échec si une attente n'est pas satisfaite. Le rapport HTML et les captures sont les vues de cette exécution.
+Une exécution complète produit des réponses HTTP enregistrées, une matrice avant/après, des résultats Bruno, deux captures de navigateur et un manifeste SHA-256. Le script échoue si une réponse ou un état stocké contredit l'attente. Le rapport de la dernière exécution se trouve dans [report.html](../reports/exam/report.html).
 
-## Modèle de menace
+La dernière exécution locale a validé **25 attentes sur 25** dans le comparateur et **12 tests sur 12** dans chacun des deux environnements Bruno. Ces nombres correspondent aux données enregistrées dans [evidence.json](../reports/exam/evidence.json) et les deux résumés Bruno.
 
-L'acteur étudié est Eve, une utilisatrice authentifiée sans droit sur le rapport R-001 et sans rôle administrateur. Les opérations légitimes de comparaison sont la lecture par Alice, propriétaire, la lecture par Bob, relecteur autorisé, l'export par l'administrateur et la modification du champ `bio` par Eve. Ce cadre teste les contrôles d'autorisation après authentification.
+## Contexte et frontières
 
-## Résultats observés
+Alice est propriétaire des 120 rapports initiaux. Bob possède un droit de lecture sur R-001. Eve est une enquêtrice sans droit sur R-001. Le compte `admin` peut consulter l'index administratif. Le service `after` doit conserver ces usages tout en refusant les opérations non autorisées.
 
-| Cas | Avant | Après | Critère de vérification |
+```mermaid
+flowchart LR
+  Client[Bruno et comparateur] --> Before[API before :18080]
+  Client --> After[API after :18081]
+  Before --> DB1[(SQLite avant)]
+  After --> DB2[(SQLite après)]
+```
+
+Les ports Docker sont publiés sur `127.0.0.1`. Les deux volumes SQLite sont séparés et réinitialisés par `exam/run.sh`. Les quatre identités et les rapports sont créés par `seed()` dans [app.py](app.py).
+
+## Méthode
+
+Le comparateur [compare.py](compare.py) s'authentifie comme chaque identité, restaure le titre initial de R-001, puis envoie les mêmes requêtes aux deux services. Il vérifie les codes HTTP, les champs retournés et les états enregistrés après modification. Des parcours positifs vérifient la lecture d'Alice et Bob, l'édition d'Alice, l'export administrateur, la mise à jour du profil et une page de taille normale.
+
+La collection [Bruno](bruno/) répète les six cas principaux et des appels de préparation. Les environnements `Before` et `After` portent leurs résultats attendus. Le script `run-bruno.sh` enregistre des résumés sans mots de passe ni jetons d'accès.
+
+## Six constats et corrections
+
+| Cas | Cause dans la version avant | Contrôle après | Preuve observée |
 |---|---|---|---|
-| F01, lecture du rapport privé par Eve | HTTP 200, contenu de R-001 reçu | HTTP 403 | Le corps avant contient l'identifiant du rapport. Alice et Bob reçoivent toujours HTTP 200. |
-| F02, export administrateur par Eve | HTTP 200 | HTTP 403 | L'administrateur reçoit toujours HTTP 200 et la liste contient R-001. |
-| F03, modification du rôle par Eve | HTTP 200, rôle enregistré `admin` | HTTP 200, rôle enregistré `investigator` | Une seconde requête lit le rôle réellement persisté. Le champ `bio` est enregistré dans les deux versions. |
-| Audit des refus | Hors périmètre du service avant | HTTP 200 sur l'endpoint d'audit, trois événements `denied` présents | Les actions `read_report`, `export_reports` et `change_role` sont attribuées à Eve. |
+| F01, lecture d'un objet privé | Recherche du rapport par identifiant sans contrôle du propriétaire ni du droit de lecture | Le propriétaire ou un bénéficiaire enregistré est exigé | Eve reçoit le rapport avant, puis HTTP 403 après. Alice et Bob lisent R-001 dans les deux versions. |
+| F02, fonction administrateur | Un utilisateur authentifié peut appeler l'export | Le rôle `admin` est exigé | Eve reçoit HTTP 200 avant, puis HTTP 403 après. L'administrateur reçoit HTTP 200 dans les deux versions. |
+| F03, propriété `role` | Le profil enregistre le rôle fourni par le client | Seul `bio` est modifiable par ce parcours | Le rôle d'Eve devient `admin` avant et reste `investigator` après. Une lecture ultérieure vérifie l'état persistant. |
+| F04, écriture par relecteur | Un droit de lecture suffit à modifier R-001 | Seul le propriétaire peut changer le titre | Bob modifie le titre avant, puis reçoit HTTP 403 après. Le titre stocké est contrôlé avant l'édition légitime d'Alice. |
+| F05, exposition du profil | La réponse de profil inclut `password_hash` | La réponse est limitée aux champs publics | La présence du champ est vérifiée sans conserver sa valeur dans le fichier de preuve. |
+| F06, taille de page | `per_page=5000` est accepté tel quel | La taille de page est plafonnée à 50 | La requête retourne 120 rapports avant et 50 après. Une demande normale de 20 rapports fonctionne des deux côtés. |
 
-L'exécution propre du 27 novembre 2026 a validé **15 résultats attendus sur 15**. Ce nombre inclut les opérations légitimes et la vérification des événements d'audit. Il ne signifie pas que l'API a subi un audit de sécurité exhaustif.
+F01 et F04 relèvent de l'autorisation au niveau de l'objet, F02 de l'autorisation au niveau de la fonction, F03 et F05 de la protection des propriétés, et F06 de la consommation des ressources. Ces familles correspondent aux catégories API1, API5, API3 et API4 du [référentiel OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/).
 
-## Causes et corrections
+## Journalisation et conservation des fonctionnalités
 
-### F01, autorisation au niveau de l'objet
+Le service `after` écrit un événement `denied` pour la lecture d'Eve, l'export d'Eve, le changement de rôle demandé par Eve et la modification de Bob. Le comparateur lit le journal avec le compte administrateur et vérifie ces quatre couples action/acteur. Les requêtes légitimes ont leurs propres tests. Le résultat ne dépend donc pas uniquement du refus des requêtes sensibles.
 
-La version avant retourne le rapport après recherche par identifiant sans imposer la propriété ni le droit de lecture. La version après exige que l'utilisateur soit propriétaire ou bénéficiaire d'un droit enregistré. La décision est prise dans [`app.py`](app.py), fonction `get_report`. La lecture par Alice et Bob vérifie que la correction conserve l'usage prévu.
+Le premier essai du comparateur a détecté une erreur réelle de journalisation. Les refus HTTP 403 fonctionnaient, mais deux événements étaient annulés lorsque l'exception quittait la transaction SQLite. Le code valide désormais l'événement avant de renvoyer le refus. Cette correction a été vérifiée par un nouveau départ avec volumes vides.
 
-### F02, autorisation au niveau de la fonction
+## Reproductibilité
 
-La version avant permet à tout utilisateur authentifié d'appeler l'export administrateur. La version après exige le rôle `admin` dans la fonction `admin_reports`. Le test positif de l'administrateur empêche un refus global de passer pour une correction.
+`bash exam/reproduce.sh` exécute le parcours complet. Il reconstruit les images, vide uniquement les volumes nommés de Casefile, attend les contrôles de santé, compare les services, installe les outils Node depuis `package-lock.json`, lance Bruno, capture les deux pages dans Chromium et calcule les empreintes des fichiers de preuve.
 
-### F03, autorisation au niveau des propriétés
+Avec Nix, la commande est `nix develop --command bash exam/reproduce.sh`. Le fichier `flake.lock` fixe les entrées Nix. Le Dockerfile fixe l'image Python par digest et installe les paquets Python avec les hashes de `requirements.lock`. La [workflow GitHub Actions](../.github/workflows/exam.yml) exécute le même parcours et publie le dossier de preuves comme artefact.
 
-La version avant accepte le champ `role` dans la modification du profil et l'enregistre. La version après conserve le rôle sous contrôle serveur tout en autorisant `bio`. La lecture ultérieure du profil prouve l'état stocké. La fonction concernée est `update_profile`.
+Les fichiers à présenter sont [evidence.json](../reports/exam/evidence.json), [report.html](../reports/exam/report.html), [report.png](../reports/exam/report.png), [openapi.png](../reports/exam/openapi.png), les [résultats Bruno avant](../reports/exam/bruno-before.json), les [résultats Bruno après](../reports/exam/bruno-after.json) et [manifest.json](../reports/exam/manifest.json). Le manifeste permet de vérifier l'intégrité des fichiers fournis.
 
-## Reproductibilité et preuves
+## Interprétation et limites
 
-- [Rapport HTML](../reports/exam/report.html), généré à partir des réponses observées.
-- [Données JSON](../reports/exam/evidence.json), contenant les réponses et les critères de validation.
-- [Capture réelle du rapport](../reports/exam/report.png), faite dans Chromium avec Playwright après génération.
-- [Capture réelle de la documentation OpenAPI](../reports/exam/openapi.png), faite sur le service Docker `after` en cours d'exécution.
-- [Collection Bruno](bruno/), avec les environnements `Before` et `After`.
-- [Résultats Bruno avant](../reports/exam/bruno-before.json) et [après](../reports/exam/bruno-after.json), résumés sans jetons d'accès.
+Les contrôles démontrent six défauts précis sur un jeu de données de laboratoire. F06 démontre une limite de taille de page, sans mesurer une saturation réelle du serveur. Les identifiants et mots de passe sont synthétiques. Le stockage SQLite facilite une remise à zéro fiable. Le prototype Rust conservé dans le dépôt fournit un historique de conception et ses résultats prévus ne servent pas de preuve pour cette édition Python.
 
-## Limites
-
-Ce cas d'étude couvre trois règles d'autorisation et leurs opérations légitimes associées. Le compte de démonstration et son mot de passe sont synthétiques. Le prototype Rust antérieur contient d'autres scénarios mais ses résultats prévus n'entrent pas dans ce rapport.
+Le contrôle `npm audit` du 27 novembre 2026 signale 12 avis dans les dépendances de développement du CLI Bruno, dont 4 de sévérité élevée. `npm audit --omit=dev` indique zéro avis pour les dépendances de production Node, car l'API Python n'utilise pas ces outils à l'exécution. Le dossier Nix et le manifeste fixent les versions utilisées. Ces avis restent une limite connue de la chaîne d'outillage et ne sont pas présentés comme corrigés.

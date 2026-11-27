@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-11-27T15:28:04.764Z",
+  "source_commit": "61eb41ca1adddbf7c3b0c1e0ce020eb08dfae595",
+  "chromium": "148.0.7778.96",
+  "files": {
+    "evidence.json": "52c63a747b306e60217d5d609353e64ce12ad1d6be36c233a1373ca35e0735c2",
+    "report.html": "c18b9957a8eca8a91ef5b836b529709dbfa1304022542e2f98a50f1aa9cffe58",
+    "report.png": "c1dee8375511b865b6691265152bc5f82c4b63229a0db23e0637250002c719ca",
+    "openapi.png": "8868a9670625f1538e291335999034d8f56d669e2bda42b9f19d2e2fdbae2dfd",
+    "bruno-before.json": "0692a8bbb4896d4c21a2c5a8a8a4a21c42cb83b36ee55a68de5f73e6770d4fa1",
+    "bruno-after.json": "c5ce7acbecdd4d21fe1e097a7faed146cb4700cf3f6da576bd4f3803d7b89f11"
+  }
+}
