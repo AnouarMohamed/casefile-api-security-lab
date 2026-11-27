@@ -1,0 +1,33 @@
+name: casefile-lab
+services:
+  before:
+    build: .
+    environment:
+      LAB_MODE: before
+      LAB_DB: /data/casefile.db
+    volumes:
+      - before-data:/data
+    ports:
+      - "127.0.0.1:18080:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  after:
+    build: .
+    environment:
+      LAB_MODE: after
+      LAB_DB: /data/casefile.db
+    volumes:
+      - after-data:/data
+    ports:
+      - "127.0.0.1:18081:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+volumes:
+  before-data:
+  after-data:

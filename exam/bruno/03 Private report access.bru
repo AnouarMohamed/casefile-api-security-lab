@@ -1,0 +1,18 @@
+meta {
+  name: 03 Private report access
+  type: http
+  seq: 3
+}
+get {
+  url: {{baseUrl}}/reports/r-001
+  body: none
+  auth: none
+}
+headers {
+  Authorization: Bearer {{eveToken}}
+}
+tests {
+  test("object authorization follows selected environment", function () {
+    expect(res.getStatus()).to.equal(Number(bru.getEnvVar("expectedOutsiderStatus")));
+  });
+}

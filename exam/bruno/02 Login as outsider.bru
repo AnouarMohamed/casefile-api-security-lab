@@ -1,0 +1,22 @@
+meta {
+  name: 02 Login as outsider
+  type: http
+  seq: 2
+}
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+body:json {
+  {"username":"eve","password":"demo-password"}
+}
+script:post-response {
+  bru.setVar("eveToken", res.getBody().access_token);
+}
+tests {
+  test("outsider account authenticates", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().access_token).to.be.a("string");
+  });
+}

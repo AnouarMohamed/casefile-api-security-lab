@@ -1,0 +1,18 @@
+meta {
+  name: 04 Admin export access
+  type: http
+  seq: 4
+}
+get {
+  url: {{baseUrl}}/admin/reports
+  body: none
+  auth: none
+}
+headers {
+  Authorization: Bearer {{eveToken}}
+}
+tests {
+  test("function authorization follows selected environment", function () {
+    expect(res.getStatus()).to.equal(Number(bru.getEnvVar("expectedAdminStatus")));
+  });
+}

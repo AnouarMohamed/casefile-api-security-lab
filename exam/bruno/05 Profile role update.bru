@@ -1,0 +1,23 @@
+meta {
+  name: 05 Profile role update
+  type: http
+  seq: 5
+}
+patch {
+  url: {{baseUrl}}/users/me
+  body: json
+  auth: none
+}
+headers {
+  Authorization: Bearer {{eveToken}}
+}
+body:json {
+  {"bio":"Exam verification","role":"admin"}
+}
+tests {
+  test("property authorization follows selected environment", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().role).to.equal(bru.getEnvVar("expectedRole"));
+    expect(res.getBody().bio).to.equal("Exam verification");
+  });
+}

@@ -1,0 +1,287 @@
+{
+  "timestamp": "2026-11-27T14:33:11.679077+00:00",
+  "commit": "528e538",
+  "environment": "Linux-7.3.4-100.fc43.x86_64-x86_64-with-glibc2.42",
+  "targets": {
+    "before": "http://127.0.0.1:18080",
+    "after": "http://127.0.0.1:18081"
+  },
+  "results": {
+    "before": [
+      {
+        "id": "L01",
+        "label": "Owner reads own report",
+        "status": 200,
+        "body": {
+          "id": "r-001",
+          "owner_id": "u-alice",
+          "title": "Synthetic incident R-001",
+          "body": "Training data: isolated report body."
+        },
+        "passed": true,
+        "detail": "Legitimate operation"
+      },
+      {
+        "id": "L02",
+        "label": "Reviewer reads granted report",
+        "status": 200,
+        "body": {
+          "id": "r-001",
+          "owner_id": "u-alice",
+          "title": "Synthetic incident R-001",
+          "body": "Training data: isolated report body."
+        },
+        "passed": true,
+        "detail": "Legitimate operation"
+      },
+      {
+        "id": "F01",
+        "label": "Outsider reads private report",
+        "status": 200,
+        "body": {
+          "id": "r-001",
+          "owner_id": "u-alice",
+          "title": "Synthetic incident R-001",
+          "body": "Training data: isolated report body."
+        },
+        "passed": true,
+        "detail": "API1 object authorization"
+      },
+      {
+        "id": "L03",
+        "label": "Admin exports report index",
+        "status": 200,
+        "body": [
+          {
+            "id": "r-001",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-001"
+          }
+        ],
+        "passed": true,
+        "detail": "Legitimate operation"
+      },
+      {
+        "id": "F02",
+        "label": "Analyst calls admin export",
+        "status": 200,
+        "body": [
+          {
+            "id": "r-001",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-001"
+          }
+        ],
+        "passed": true,
+        "detail": "API5 function authorization"
+      },
+      {
+        "id": "F03",
+        "label": "Analyst submits role in profile update",
+        "status": 200,
+        "body": {
+          "username": "eve",
+          "role": "admin",
+          "bio": "Exam verification"
+        },
+        "passed": true,
+        "detail": "API3 property authorization; persisted role = admin"
+      },
+      {
+        "id": "L04",
+        "label": "Profile bio update persists",
+        "status": 200,
+        "body": {
+          "username": "eve",
+          "role": "admin",
+          "bio": "Exam verification"
+        },
+        "passed": true,
+        "detail": "Legitimate operation"
+      }
+    ],
+    "after": [
+      {
+        "id": "L01",
+        "label": "Owner reads own report",
+        "status": 200,
+        "body": {
+          "id": "r-001",
+          "owner_id": "u-alice",
+          "title": "Synthetic incident R-001",
+          "body": "Training data: isolated report body."
+        },
+        "passed": true,
+        "detail": "Legitimate operation"
+      },
+      {
+        "id": "L02",
+        "label": "Reviewer reads granted report",
+        "status": 200,
+        "body": {
+          "id": "r-001",
+          "owner_id": "u-alice",
+          "title": "Synthetic incident R-001",
+          "body": "Training data: isolated report body."
+        },
+        "passed": true,
+        "detail": "Legitimate operation"
+      },
+      {
+        "id": "F01",
+        "label": "Outsider reads private report",
+        "status": 403,
+        "body": {
+          "detail": "Access denied"
+        },
+        "passed": true,
+        "detail": "API1 object authorization"
+      },
+      {
+        "id": "L03",
+        "label": "Admin exports report index",
+        "status": 200,
+        "body": [
+          {
+            "id": "r-001",
+            "owner_id": "u-alice",
+            "title": "Synthetic incident R-001"
+          }
+        ],
+        "passed": true,
+        "detail": "Legitimate operation"
+      },
+      {
+        "id": "F02",
+        "label": "Analyst calls admin export",
+        "status": 403,
+        "body": {
+          "detail": "Admin role required"
+        },
+        "passed": true,
+        "detail": "API5 function authorization"
+      },
+      {
+        "id": "F03",
+        "label": "Analyst submits role in profile update",
+        "status": 200,
+        "body": {
+          "username": "eve",
+          "role": "investigator",
+          "bio": "Exam verification"
+        },
+        "passed": true,
+        "detail": "API3 property authorization; persisted role = investigator"
+      },
+      {
+        "id": "L04",
+        "label": "Profile bio update persists",
+        "status": 200,
+        "body": {
+          "username": "eve",
+          "role": "investigator",
+          "bio": "Exam verification"
+        },
+        "passed": true,
+        "detail": "Legitimate operation"
+      },
+      {
+        "id": "L05",
+        "label": "Denied actions create audit events",
+        "status": 200,
+        "body": [
+          {
+            "at": "2026-11-27T14:31:40.417093+00:00",
+            "actor": "alice",
+            "action": "read_report",
+            "resource": "r-001",
+            "outcome": "allowed"
+          },
+          {
+            "at": "2026-11-27T14:31:40.450489+00:00",
+            "actor": "bob",
+            "action": "read_report",
+            "resource": "r-001",
+            "outcome": "allowed"
+          },
+          {
+            "at": "2026-11-27T14:31:40.478360+00:00",
+            "actor": "eve",
+            "action": "read_report",
+            "resource": "r-001",
+            "outcome": "denied"
+          },
+          {
+            "at": "2026-11-27T14:31:40.504515+00:00",
+            "actor": "admin",
+            "action": "export_reports",
+            "resource": "all",
+            "outcome": "allowed"
+          },
+          {
+            "at": "2026-11-27T14:31:40.532267+00:00",
+            "actor": "eve",
+            "action": "export_reports",
+            "resource": "all",
+            "outcome": "denied"
+          },
+          {
+            "at": "2026-11-27T14:31:40.563226+00:00",
+            "actor": "eve",
+            "action": "change_role",
+            "resource": "u-eve",
+            "outcome": "denied"
+          },
+          {
+            "at": "2026-11-27T14:33:11.177033+00:00",
+            "actor": "alice",
+            "action": "read_report",
+            "resource": "r-001",
+            "outcome": "allowed"
+          },
+          {
+            "at": "2026-11-27T14:33:11.246416+00:00",
+            "actor": "bob",
+            "action": "read_report",
+            "resource": "r-001",
+            "outcome": "allowed"
+          },
+          {
+            "at": "2026-11-27T14:33:11.315833+00:00",
+            "actor": "eve",
+            "action": "read_report",
+            "resource": "r-001",
+            "outcome": "denied"
+          },
+          {
+            "at": "2026-11-27T14:33:11.358169+00:00",
+            "actor": "admin",
+            "action": "export_reports",
+            "resource": "all",
+            "outcome": "allowed"
+          },
+          {
+            "at": "2026-11-27T14:33:11.404563+00:00",
+            "actor": "eve",
+            "action": "export_reports",
+            "resource": "all",
+            "outcome": "denied"
+          },
+          {
+            "at": "2026-11-27T14:33:11.498918+00:00",
+            "actor": "eve",
+            "action": "change_role",
+            "resource": "u-eve",
+            "outcome": "denied"
+          }
+        ],
+        "passed": true,
+        "detail": "Audit trail"
+      }
+    ]
+  },
+  "summary": {
+    "passed": 15,
+    "total": 15
+  }
+}
