@@ -57,6 +57,6 @@ Les fichiers à présenter sont [evidence.json](../reports/exam/evidence.json), 
 
 ## Interprétation et limites
 
-Les contrôles démontrent six défauts précis sur un jeu de données de laboratoire. F06 démontre une limite de taille de page, sans mesurer une saturation réelle du serveur. Les identifiants et mots de passe sont synthétiques. Le stockage SQLite facilite une remise à zéro fiable. Le prototype Rust conservé dans le dépôt fournit un historique de conception et ses résultats prévus ne servent pas de preuve pour cette édition Python.
+Les contrôles démontrent six défauts précis sur un jeu de données de laboratoire. F06 démontre une limite de taille de page, sans mesurer une saturation réelle du serveur. Les identifiants et mots de passe sont synthétiques. Le stockage SQLite facilite une remise à zéro fiable. Le [prototype Rust archivé](../archive/rust-notes-prototype/) fournit un historique de conception et ses résultats prévus ne servent pas de preuve pour cette édition Python.
 
 Le contrôle `npm audit` du 27 novembre 2026 signale 12 avis dans les dépendances de développement du CLI Bruno, dont 4 de sévérité élevée. `npm audit --omit=dev` indique zéro avis pour les dépendances de production Node, car l'API Python n'utilise pas ces outils à l'exécution. Le dossier Nix et le manifeste fixent les versions utilisées. Ces avis restent une limite connue de la chaîne d'outillage et ne sont pas présentés comme corrigés.

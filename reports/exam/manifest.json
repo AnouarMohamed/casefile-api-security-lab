@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-27T15:28:04.764Z",
-  "source_commit": "61eb41ca1adddbf7c3b0c1e0ce020eb08dfae595",
-  "chromium": "148.0.7778.96",
+  "generated_at": "2026-11-27T15:34:05.145Z",
+  "source_commit": "fbb40b0e501ba9cbd7ea644eb9766d1043b918e4",
+  "chromium": "149.0.7827.200",
   "files": {
-    "evidence.json": "52c63a747b306e60217d5d609353e64ce12ad1d6be36c233a1373ca35e0735c2",
-    "report.html": "c18b9957a8eca8a91ef5b836b529709dbfa1304022542e2f98a50f1aa9cffe58",
-    "report.png": "c1dee8375511b865b6691265152bc5f82c4b63229a0db23e0637250002c719ca",
-    "openapi.png": "8868a9670625f1538e291335999034d8f56d669e2bda42b9f19d2e2fdbae2dfd",
+    "evidence.json": "4a652598cd480f8a6595c0b1f3d2328bf87a216ff7677767da3754ea810e1be0",
+    "report.html": "cfafcaffa443d498f973de3f367ee37b59f660969295ad6894d9e2255faa925a",
+    "report.png": "67fb4cab7a9f07adba8359f3e82a93f163619e476dfe3cda4839f7e3f84195fa",
+    "openapi.png": "d306f636a15758b33e0a6247fb9e5f8eb34467e5fe3e96941c55d5db9654573d",
     "bruno-before.json": "0692a8bbb4896d4c21a2c5a8a8a4a21c42cb83b36ee55a68de5f73e6770d4fa1",
     "bruno-after.json": "c5ce7acbecdd4d21fe1e097a7faed146cb4700cf3f6da576bd4f3803d7b89f11"
   }

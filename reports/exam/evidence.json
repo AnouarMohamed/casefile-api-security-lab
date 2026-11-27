@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-11-27T15:24:40.897336+00:00",
-  "commit": "61eb41c",
-  "working_tree": "modified",
-  "environment": "Linux-7.3.4-100.fc43.x86_64-x86_64-with-glibc2.40",
+  "timestamp": "2026-11-27T15:33:53.668331+00:00",
+  "commit": "fbb40b0",
+  "working_tree": "clean",
+  "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.40",
   "targets": {
     "before": "http://127.0.0.1:18080",
     "after": "http://127.0.0.1:18081"
@@ -1346,7 +1346,7 @@
           "username": "eve",
           "role": "admin",
           "bio": "Exam verification",
-          "password_hash": "e7b8bba3f9139042fc79ffb05555c6c5a81899827999ed1451a19fddd4b42f75"
+          "password_hash": "06d421807f6fec4e72479013b609a4eb1ffa25a718843fd835caa7e493bfa23e"
         },
         "passed": true,
         "detail": "Legitimate operation"
@@ -2096,77 +2096,77 @@
         "status": 200,
         "body": [
           {
-            "at": "2026-11-27T15:24:40.549239+00:00",
+            "at": "2026-11-27T15:33:53.629353+00:00",
             "actor": "alice",
             "action": "update_report",
             "resource": "r-001",
             "outcome": "allowed"
           },
           {
-            "at": "2026-11-27T15:24:40.571382+00:00",
+            "at": "2026-11-27T15:33:53.631949+00:00",
             "actor": "alice",
             "action": "read_report",
             "resource": "r-001",
             "outcome": "allowed"
           },
           {
-            "at": "2026-11-27T15:24:40.592109+00:00",
+            "at": "2026-11-27T15:33:53.634316+00:00",
             "actor": "bob",
             "action": "read_report",
             "resource": "r-001",
             "outcome": "allowed"
           },
           {
-            "at": "2026-11-27T15:24:40.621385+00:00",
+            "at": "2026-11-27T15:33:53.636635+00:00",
             "actor": "eve",
             "action": "read_report",
             "resource": "r-001",
             "outcome": "denied"
           },
           {
-            "at": "2026-11-27T15:24:40.639989+00:00",
+            "at": "2026-11-27T15:33:53.638975+00:00",
             "actor": "bob",
             "action": "update_report",
             "resource": "r-001",
             "outcome": "denied"
           },
           {
-            "at": "2026-11-27T15:24:40.660120+00:00",
+            "at": "2026-11-27T15:33:53.641072+00:00",
             "actor": "alice",
             "action": "read_report",
             "resource": "r-001",
             "outcome": "allowed"
           },
           {
-            "at": "2026-11-27T15:24:40.681352+00:00",
+            "at": "2026-11-27T15:33:53.643195+00:00",
             "actor": "alice",
             "action": "update_report",
             "resource": "r-001",
             "outcome": "allowed"
           },
           {
-            "at": "2026-11-27T15:24:40.702910+00:00",
+            "at": "2026-11-27T15:33:53.645262+00:00",
             "actor": "alice",
             "action": "read_report",
             "resource": "r-001",
             "outcome": "allowed"
           },
           {
-            "at": "2026-11-27T15:24:40.755968+00:00",
+            "at": "2026-11-27T15:33:53.650115+00:00",
             "actor": "admin",
             "action": "export_reports",
             "resource": "all",
             "outcome": "allowed"
           },
           {
-            "at": "2026-11-27T15:24:40.785450+00:00",
+            "at": "2026-11-27T15:33:53.652663+00:00",
             "actor": "eve",
             "action": "export_reports",
             "resource": "all",
             "outcome": "denied"
           },
           {
-            "at": "2026-11-27T15:24:40.822024+00:00",
+            "at": "2026-11-27T15:33:53.656382+00:00",
             "actor": "eve",
             "action": "change_role",
             "resource": "u-eve",

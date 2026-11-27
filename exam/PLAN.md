@@ -1,26 +1,26 @@
-# Exam delivery plan and acceptance criteria
+# Plan de livraison et critères d’acceptation
 
-## Narrative
+## Fil conducteur
 
-Use four identities and 120 synthetic incident reports to explain six findings. The jury can inspect a before/after matrix, response evidence, stored-state checks, and the source of each fix.
+Quatre identités et 120 rapports d’incident synthétiques permettent d’expliquer six défauts. Le jury peut inspecter la matrice avant/après, les réponses HTTP, les vérifications de l’état enregistré et le code de chaque correction.
 
-## Implementation
+## Réalisation
 
-Run the same Python API contract in two Docker containers with isolated SQLite volumes. Keep services on host loopback. Seed a private report, a read-only reviewer grant, and enough reports to measure the page-size limit.
+Le même contrat d’API Python s’exécute dans deux conteneurs Docker avec des volumes SQLite isolés. Les services sont exposés sur la boucle locale. Les données initiales contiennent un rapport privé, un droit de lecture accordé à Bob et assez de rapports pour vérifier la limite de pagination.
 
-## Verification
+## Vérification
 
-Start from empty Casefile volumes. Test six baseline failures and six hardened controls. Test the owner, reviewer, administrator, bio update, owner edit, normal page, and denied-action audit events. Fail on unexpected results or missing services.
+Depuis des volumes Casefile vides, démontrer les six comportements vulnérables et les six contrôles corrigés. Vérifier également les opérations légitimes du propriétaire, du relecteur et de l’administrateur, la mise à jour du profil, l’édition autorisée, une page normale et les événements d’audit produits par les refus.
 
-## Reproduction and evidence
+## Reproduction et preuves
 
-Pin Nix inputs, Docker base digest, Python package hashes, and Node package versions. Run the complete path through `exam/reproduce.sh` locally and in GitHub Actions. Generate the HTTP evidence, HTML comparison, sanitized Bruno outcomes, real Chromium screenshots, and SHA-256 manifest from that run.
+Fixer les entrées Nix, le digest de l’image Docker, les hashes des paquets Python et les versions Node. Exécuter `exam/reproduce.sh` localement et dans GitHub Actions. Générer les réponses HTTP, le rapport HTML, les résultats Bruno assainis, les captures réelles de Chromium et le manifeste SHA-256 à partir d’une même exécution.
 
-## Acceptance
+## Critères d’acceptation
 
-- Both services become healthy after a clean reset.
-- All six baseline findings and six hardened outcomes are observed.
-- Legitimate operations preserve their expected behavior.
-- Bruno passes in both environments.
-- The report, screenshots, and manifest correspond to one completed run.
-- CI executes the same command and uploads the evidence bundle.
+- Les deux services deviennent sains après la remise à zéro.
+- Les six défauts avant et les six comportements corrigés après sont observés.
+- Les opérations légitimes conservent le comportement attendu.
+- Bruno passe dans les deux environnements.
+- Le rapport, les captures et le manifeste correspondent à une exécution terminée.
+- La CI exécute la même commande et publie les preuves comme artefact.

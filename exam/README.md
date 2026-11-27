@@ -1,52 +1,59 @@
-# Casefile API, exam edition
+# Casefile · Édition présentée à l’examen
 
-**Subject:** Analyse et sécurisation d’une API REST vulnérable.
+[← Présentation du dépôt](../README.md) · [Rapport d’analyse](REPORT-FR.md) · [Guide de soutenance](DEFENSE-FR.md) · [Preuves](../reports/exam/)
 
-This runnable case study uses Python, FastAPI, Docker Compose, Bruno, Nix, and GitHub Actions. All users, reports, and credentials are synthetic. The two services use separate SQLite volumes and the same 120-report fixture. Port 18080 is the baseline. Port 18081 is the hardened API.
+**Sujet :** Analyse et sécurisation d’une API REST vulnérable.
 
-## Run from a clean checkout
+Cette étude exécutable associe Python/FastAPI, Docker Compose, Bruno, Nix et GitHub Actions. Les quatre utilisateurs, les 120 rapports et leurs identifiants sont synthétiques. Les deux services disposent de volumes SQLite séparés : la version vulnérable utilise le port `18080`, la version corrigée le port `18081`.
 
-Requirements are Docker Compose, Python 3, Node.js, and npm. The comparison runner uses only the Python standard library on the host. The complete run installs the exact Node packages from `exam/package-lock.json`. Playwright downloads Chromium on first use when no `CHROMIUM_PATH` is provided.
+## Reproduction depuis un clone propre
+
+Avec Nix et un démon Docker accessible, lancer depuis la racine du dépôt :
 
 ```bash
-bash exam/reproduce.sh
+nix flake check
+nix develop --command bash exam/reproduce.sh
 ```
 
-The script removes the two named lab volumes, rebuilds both services, waits for their health checks, runs the same cases against each, executes Bruno in both environments, takes two browser screenshots, and writes a SHA-256 manifest. It exits nonzero if a test or capture fails. The generated files are in `reports/exam/`. Open `report.html` in a browser.
+Sans Nix, installer Docker Compose, Python 3, Node.js et npm, puis lancer `bash exam/reproduce.sh`. Le comparateur utilise uniquement la bibliothèque standard Python sur l’hôte. Le script installe les paquets Node de `exam/package-lock.json`. Playwright télécharge Chromium lors du premier lancement si `CHROMIUM_PATH` n’est pas défini.
 
-With Nix installed, use `nix develop --command bash exam/reproduce.sh`. The root `flake.lock` pins the development tools, the Dockerfile pins the Python base image digest, `requirements.lock` pins and hashes Python packages, and `package-lock.json` pins Node packages. The same command runs in `.github/workflows/exam.yml`. `nix flake check` validates the source derivation.
+Le script supprime les deux volumes nommés du laboratoire, reconstruit les services, attend leur état sain, exécute les mêmes cas sur les deux versions, lance Bruno dans les deux environnements, prend deux captures de navigateur et écrit un manifeste SHA-256. Il retourne un code non nul si une vérification ou une capture échoue. Les fichiers générés se trouvent dans [`reports/exam/`](../reports/exam/) ; ouvrir `report.html` dans un navigateur.
 
-Open `exam/bruno` in Bruno. Select `Before` or `After`, then run the collection in sequence. Both environments assert their own expected outcomes. The Python comparison runner adds owner, reviewer, administrator, persisted-state, and audit checks.
+Le `flake.lock` de la racine fixe les outils Nix ; le Dockerfile fixe l’image Python par digest ; `requirements.lock` fixe et hache les paquets Python ; `package-lock.json` fixe les paquets Node. Le [workflow GitHub Actions](../.github/workflows/exam.yml) exécute la même commande et publie les preuves.
 
-`bash exam/run-bruno.sh` runs both environments through Bruno CLI 4.4.0. It writes sanitized summaries to `reports/exam/bruno-before.json` and `reports/exam/bruno-after.json`. The sanitizer removes credentials and bearer tokens from Bruno's raw output. `bash exam/run.sh` is the shorter Docker and Python comparison only.
+Ouvrir [`exam/bruno/`](bruno/) dans Bruno, sélectionner `Before` ou `After`, puis exécuter la collection dans l’ordre. Chaque environnement contient ses résultats attendus. Le comparateur Python ajoute les vérifications du propriétaire, du relecteur, de l’administrateur, de l’état enregistré et du journal d’audit.
 
-## Access policy
+`bash exam/run-bruno.sh` lance les deux environnements avec Bruno CLI 4.4.0 et écrit des résumés assainis sans mots de passe ni jetons. `bash exam/run.sh` exécute seulement Docker et la comparaison Python.
 
-| Identity | Report R-001 | Edit R-001 | Admin export | Own profile bio | Own role |
-|---|---|---|---|---|---|
-| Alice, owner | Read | Edit | Denied | Edit | Server controlled |
-| Bob, reviewer | Read | Denied | Denied | Edit | Server controlled |
-| Eve, unrelated investigator | Denied | Denied | Denied | Edit | Server controlled |
-| Admin | No automatic report grant | Denied | Read index | Edit | Server controlled |
+## Matrice d’accès attendue après correction
 
-The baseline demonstrates six findings across report reads, report edits, admin access, profile role assignment, password-hash exposure, and page-size limits. The hardened service enforces those policies. The comparison verifies both restricted and legitimate operations, including persisted state. Audit entries for denied actions are verified through an admin-only endpoint.
+| Identité | Lire R-001 | Modifier R-001 | Export admin | Modifier sa bio | Modifier son rôle |
+| --- | --- | --- | --- | --- | --- |
+| Alice, propriétaire | Oui | Oui | Non | Oui | Non |
+| Bob, relecteur | Oui | Non | Non | Oui | Non |
+| Eve, enquêtrice sans droit | Non | Non | Non | Oui | Non |
+| Administrateur | Aucun droit automatique | Non | Oui | Oui | Non |
 
-## Files
+La version vulnérable démontre six défauts : lecture et écriture non autorisées, export administratif accessible, changement de rôle depuis le profil, exposition du hash de mot de passe et absence de plafond de pagination. La version corrigée applique la matrice. Le comparateur vérifie les accès interdits **et** les opérations légitimes, y compris les changements réellement enregistrés. Un endpoint réservé à l’administrateur permet de vérifier les événements d’audit des refus.
 
-- `app.py` implements both policies through `LAB_MODE`.
-- `compare.py` records the real HTTP responses and renders an evidence report.
-- `bruno/` is a runnable API client collection with before and after environments.
-- `compose.yaml` starts the isolated services with health checks and loopback-only host ports.
-- `PLAN.md` records the delivery plan and acceptance criteria.
-- `reproduce.sh` runs the complete local and CI evidence path.
-- `capture.mjs` takes real browser screenshots and hashes the evidence files.
+## Fichiers à connaître
 
-## Exam demonstration
+| Fichier | Rôle |
+| --- | --- |
+| [`app.py`](app.py) | Implémentation des deux politiques via `LAB_MODE` |
+| [`compare.py`](compare.py) | Requêtes HTTP, critères et rapport avant/après |
+| [`bruno/`](bruno/) | Collection API avec environnements `Before` et `After` |
+| [`compose.yaml`](compose.yaml) | Deux services isolés, contrôles de santé et ports sur la boucle locale |
+| [`PLAN.md`](PLAN.md) | Objectif et critères d’acceptation |
+| [`reproduce.sh`](reproduce.sh) | Parcours complet exécuté localement et en CI |
+| [`capture.mjs`](capture.mjs) | Captures réelles Chromium et manifeste de preuves |
 
-1. Explain the access matrix and show the Docker health checks.
-2. Open the Bruno collection and run `Before` with Eve, then `After` with Eve.
-3. Show that Alice and Bob can still read R-001, Alice can edit it, and the admin can export the index.
-4. Open the generated HTML report and JSON evidence. Show the source line that performs each authorization check.
-5. Explain why an HTTP status alone is insufficient for the profile test. The runner reads the profile again to verify the stored role.
+## Démonstration devant le jury
 
-The original Rust notes lab remains in the repository as source material. Its documentation and older result template describe a separate prototype and must not be cited as evidence for this Python exam edition.
+1. Expliquer la matrice d’accès et montrer les deux conteneurs sains.
+2. Exécuter la collection Bruno dans `Before`, puis dans `After`.
+3. Montrer qu’Alice et Bob lisent toujours R-001, qu’Alice peut le modifier et que l’administrateur peut exporter l’index.
+4. Ouvrir le rapport HTML et les réponses JSON, puis montrer les contrôles d’autorisation dans `app.py`.
+5. Expliquer le cas F03 : le comparateur relit le profil après la requête pour vérifier le rôle effectivement enregistré.
+
+Le [prototype Rust antérieur](../archive/rust-notes-prototype/) est conservé comme historique. Ses résultats prévus ne constituent pas des preuves pour cette édition Python.
