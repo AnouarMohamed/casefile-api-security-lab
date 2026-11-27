@@ -25,6 +25,21 @@ Ouvrir [`exam/bruno/`](bruno/) dans Bruno, sélectionner `Before` ou `After`, pu
 
 `bash exam/run-bruno.sh` lance les deux environnements avec Bruno CLI 4.4.0 et écrit des résumés assainis sans mots de passe ni jetons. `bash exam/run.sh` exécute seulement Docker et la comparaison Python.
 
+## Images publiées sur GHCR
+
+La [release v1.0.0](https://github.com/AnouarMohamed/casefile-api-security-lab/releases/tag/v1.0.0) associe les images `before` et `after` au code source et joint le jeu de preuves. Les images portent également les tags `latest`, mais le tag de version est préférable pour reproduire exactement une publication.
+
+```bash
+docker pull ghcr.io/anouarmohamed/casefile-api-before:1.0.0
+docker pull ghcr.io/anouarmohamed/casefile-api-after:1.0.0
+docker compose -f exam/compose.yaml down
+CASEFILE_VERSION=1.0.0 docker compose -f exam/compose.release.yaml up --pull always --wait -d
+python3 exam/compare.py
+docker compose -f exam/compose.release.yaml down --volumes
+```
+
+Les images définissent chacune leur propre `LAB_MODE` et stockent leurs données dans `/data`. Le fichier [`compose.release.yaml`](compose.release.yaml) fournit des volumes séparés, limite les ports à `127.0.0.1` et utilise les contrôles de santé intégrés aux images. Le [workflow de release](../.github/workflows/release.yml) exécute aussi la comparaison sur les images retéléchargées depuis GHCR.
+
 ## Matrice d’accès attendue après correction
 
 | Identité | Lire R-001 | Modifier R-001 | Export admin | Modifier sa bio | Modifier son rôle |
@@ -44,6 +59,7 @@ La version vulnérable démontre six défauts : lecture et écriture non autoris
 | [`compare.py`](compare.py) | Requêtes HTTP, critères et rapport avant/après |
 | [`bruno/`](bruno/) | Collection API avec environnements `Before` et `After` |
 | [`compose.yaml`](compose.yaml) | Deux services isolés, contrôles de santé et ports sur la boucle locale |
+| [`compose.release.yaml`](compose.release.yaml) | Démarrage des deux images publiées sur GHCR |
 | [`PLAN.md`](PLAN.md) | Objectif et critères d’acceptation |
 | [`reproduce.sh`](reproduce.sh) | Parcours complet exécuté localement et en CI |
 | [`capture.mjs`](capture.mjs) | Captures réelles Chromium et manifeste de preuves |

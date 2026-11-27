@@ -33,4 +33,6 @@ Les catégories API1, API3, API4 et API5 suivent [OWASP API Security Top 10 2023
 
 **Comment reproduire le résultat ?** `bash exam/reproduce.sh` reconstruit les services, réinitialise les volumes, exécute le comparateur et Bruno, capture les pages et calcule le manifeste. `nix develop --command bash exam/reproduce.sh` fournit l'environnement Nix. GitHub Actions exécute la même commande.
 
+**Les images présentées sont-elles publiées ?** La release v1.0.0 contient les commandes de téléchargement, les digests des deux images GHCR et une archive des preuves. Le workflow de release relance le comparateur sur les images récupérées depuis GHCR, pas seulement sur les constructions locales.
+
 **Limites du prototype ?** La démonstration cible six défauts précis. F06 vérifie la limite de page sans simuler une saturation. Le stockage SQLite et les identifiants synthétiques servent à un laboratoire local. Les autres vulnérabilités décrites dans l'ancien prototype Rust ne sont pas incluses dans la comparaison Python.

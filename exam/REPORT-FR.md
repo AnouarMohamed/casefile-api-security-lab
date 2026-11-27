@@ -53,6 +53,8 @@ Le premier essai du comparateur a détecté une erreur réelle de journalisation
 
 Avec Nix, la commande est `nix develop --command bash exam/reproduce.sh`. Le fichier `flake.lock` fixe les entrées Nix. Le Dockerfile fixe l'image Python par digest et installe les paquets Python avec les hashes de `requirements.lock`. La [workflow GitHub Actions](../.github/workflows/exam.yml) exécute le même parcours et publie le dossier de preuves comme artefact.
 
+La [release v1.0.0](https://github.com/AnouarMohamed/casefile-api-security-lab/releases/tag/v1.0.0) publie séparément les images `casefile-api-before` et `casefile-api-after` sur GHCR. Le [workflow de publication](../.github/workflows/release.yml) refait les vérifications sur le tag, joint les preuves, puis télécharge les deux images publiées et relance le comparateur HTTP. Les digests immuables sont inscrits dans les notes de release. Le fichier [`compose.release.yaml`](compose.release.yaml) permet de refaire cette comparaison à partir des packages.
+
 Les fichiers à présenter sont [evidence.json](../reports/exam/evidence.json), [report.html](../reports/exam/report.html), [report.png](../reports/exam/report.png), [openapi.png](../reports/exam/openapi.png), les [résultats Bruno avant](../reports/exam/bruno-before.json), les [résultats Bruno après](../reports/exam/bruno-after.json) et [manifest.json](../reports/exam/manifest.json). Le manifeste permet de vérifier l'intégrité des fichiers fournis.
 
 ## Interprétation et limites

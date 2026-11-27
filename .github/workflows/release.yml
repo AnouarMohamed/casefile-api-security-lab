@@ -1,0 +1,157 @@
+name: Publish Casefile release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*.[0-9]*.[0-9]*'
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - name: Verify the tagged source
+        run: |
+          nix flake check --print-build-logs
+          nix develop --command bash exam/reproduce.sh
+      - name: Validate the version and bundle observed evidence
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "image_base=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+          python3 - "$version" <<'PY'
+          import hashlib
+          import json
+          import sys
+          import zipfile
+          from pathlib import Path
+
+          version = sys.argv[1]
+          folder = Path("reports/exam")
+          manifest = json.loads((folder / "manifest.json").read_text())
+          expected = {
+              "evidence.json", "report.html", "report.png", "openapi.png",
+              "bruno-before.json", "bruno-after.json",
+          }
+          assert set(manifest["files"]) == expected
+          for name, digest in manifest["files"].items():
+              assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest
+          with zipfile.ZipFile(f"casefile-evidence-{version}.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+              for name in sorted(expected | {"manifest.json"}):
+                  archive.write(folder / name)
+          PY
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish vulnerable API
+        id: before_image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./exam
+          file: ./exam/Dockerfile
+          target: before
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image_base }}/casefile-api-before:${{ steps.meta.outputs.version }}
+            ${{ steps.meta.outputs.image_base }}/casefile-api-before:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+          cache-from: type=gha,scope=before
+          cache-to: type=gha,mode=max,scope=before
+          provenance: true
+          sbom: true
+      - name: Publish hardened API
+        id: after_image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./exam
+          file: ./exam/Dockerfile
+          target: after
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image_base }}/casefile-api-after:${{ steps.meta.outputs.version }}
+            ${{ steps.meta.outputs.image_base }}/casefile-api-after:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+          cache-from: type=gha,scope=after
+          cache-to: type=gha,mode=max,scope=after
+          provenance: true
+          sbom: true
+      - name: Verify the images pulled from GHCR
+        env:
+          CASEFILE_VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          docker compose -f exam/compose.yaml down --volumes --remove-orphans
+          docker compose -f exam/compose.release.yaml up --pull always --wait -d
+          python3 exam/compare.py
+      - name: Create GitHub release with evidence and image digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          IMAGE_BASE: ${{ steps.meta.outputs.image_base }}
+          BEFORE_DIGEST: ${{ steps.before_image.outputs.digest }}
+          AFTER_DIGEST: ${{ steps.after_image.outputs.digest }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          version = os.environ["VERSION"]
+          base = os.environ["IMAGE_BASE"]
+          before = f"{base}/casefile-api-before"
+          after = f"{base}/casefile-api-after"
+          notes = f"""# Casefile {version}
+
+          Édition présentée pour l'examen « Analyse et sécurisation d'une API REST vulnérable ».
+
+          ## Images GHCR
+
+          | API | Image | Digest immuable |
+          | --- | --- | --- |
+          | Vulnérable, laboratoire local | `{before}:{version}` | `{os.environ['BEFORE_DIGEST']}` |
+          | Corrigée | `{after}:{version}` | `{os.environ['AFTER_DIGEST']}` |
+
+          ```bash
+          docker pull {before}:{version}
+          docker pull {after}:{version}
+          CASEFILE_VERSION={version} docker compose -f exam/compose.release.yaml up --pull always --wait -d
+          ```
+
+          Les deux images ont été reconstruites depuis ce tag, publiées sur GHCR, puis téléchargées et soumises au comparateur HTTP. L'image `before` contient volontairement les six défauts documentés et doit rester dans le laboratoire local.
+
+          ## Preuves jointes
+
+          `casefile-evidence-{version}.zip` contient les réponses observées, la comparaison HTML, les deux captures réelles, les résultats Bruno assainis et le manifeste SHA-256. La reproduction complète est : `nix develop --command bash exam/reproduce.sh`.
+
+          [Documentation de l'examen](https://github.com/{os.environ['GITHUB_REPOSITORY']}/tree/{os.environ['GITHUB_REF_NAME']}/exam) · [Workflow de publication](https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/release.yml)
+          """
+          Path("release-notes.md").write_text(notes)
+          PY
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "casefile-evidence-$VERSION.zip" --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file release-notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" "casefile-evidence-$VERSION.zip" --verify-tag --title "Casefile $VERSION · API Security Lab" --notes-file release-notes.md --latest
+          fi
+      - name: Stop release containers
+        if: always()
+        run: docker compose -f exam/compose.release.yaml down --volumes --remove-orphans

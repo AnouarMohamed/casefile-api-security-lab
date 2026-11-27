@@ -13,3 +13,5 @@ Ce dossier contient un instantané généré par le [workflow GitHub Actions ré
 | [`manifest.json`](manifest.json) | Commit source, version Chromium et SHA-256 des six fichiers précédents |
 
 La dernière exécution du [workflow](https://github.com/AnouarMohamed/casefile-api-security-lab/actions/workflows/exam.yml) fournit les preuves correspondant au commit le plus récent. Pour générer un nouveau jeu de preuves localement : `nix develop --command bash exam/reproduce.sh` depuis la racine du dépôt. Le script remplace les fichiers de ce dossier.
+
+La [release v1.0.0](https://github.com/AnouarMohamed/casefile-api-security-lab/releases/tag/v1.0.0) fournit aussi une archive de preuves générée sur son tag. Elle accompagne les deux packages GHCR versionnés et les digests inscrits dans les notes de release.

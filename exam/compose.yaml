@@ -1,10 +1,9 @@
 name: casefile-lab
 services:
   before:
-    build: .
-    environment:
-      LAB_MODE: before
-      LAB_DB: /data/casefile.db
+    build:
+      context: .
+      target: before
     volumes:
       - before-data:/data
     ports:
@@ -15,10 +14,9 @@ services:
       timeout: 2s
       retries: 20
   after:
-    build: .
-    environment:
-      LAB_MODE: after
-      LAB_DB: /data/casefile.db
+    build:
+      context: .
+      target: after
     volumes:
       - after-data:/data
     ports:

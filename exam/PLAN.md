@@ -24,3 +24,4 @@ Fixer les entrées Nix, le digest de l’image Docker, les hashes des paquets Py
 - Bruno passe dans les deux environnements.
 - Le rapport, les captures et le manifeste correspondent à une exécution terminée.
 - La CI exécute la même commande et publie les preuves comme artefact.
+- La release publie les deux modes comme packages GHCR distincts, vérifie les images retéléchargées et joint le dossier de preuves.

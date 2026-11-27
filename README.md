@@ -23,6 +23,17 @@ Casefile met en scène quatre identités et 120 rapports d’incident **synthét
 
 Le comparateur a validé **25 attentes sur 25** ; Bruno a validé **12 requêtes sur 12** dans chaque environnement. Les résultats détaillés figurent dans [les réponses enregistrées](reports/exam/evidence.json), [le rapport HTML](reports/exam/report.html) et [le rapport d’analyse en français](exam/REPORT-FR.md). Le [workflow GitHub Actions](.github/workflows/exam.yml) reconstruit le laboratoire et publie ses propres preuves comme artefact.
 
+## Version publiée et images GHCR
+
+La [dernière release](https://github.com/AnouarMohamed/casefile-api-security-lab/releases/latest) joint le dossier de preuves et référence les digests immuables des deux images. Le [workflow de publication](.github/workflows/release.yml) vérifie le tag, publie les images, les télécharge depuis GHCR et relance la comparaison avant de créer la release.
+
+| API | Image versionnée |
+| --- | --- |
+| Vulnérable | `ghcr.io/anouarmohamed/casefile-api-before:1.0.0` |
+| Corrigée | `ghcr.io/anouarmohamed/casefile-api-after:1.0.0` |
+
+La commande `CASEFILE_VERSION=1.0.0 docker compose -f exam/compose.release.yaml up --pull always --wait -d` lance les deux images publiées sur la boucle locale. Voir le [guide technique](exam/README.md#images-publiées-sur-ghcr) pour vérifier les packages et arrêter les services.
+
 ## Reproduire depuis un clone propre
 
 Prérequis : Nix avec les flakes activés et un démon Docker accessible. Depuis la racine du dépôt :
@@ -50,6 +61,7 @@ Sans Nix, utiliser `bash exam/reproduce.sh` avec Docker Compose, Python 3, Node.
 | [`reports/exam/`](reports/exam/) | Instantané des preuves HTTP, captures réelles et manifeste |
 | [`flake.nix`](flake.nix) et [`flake.lock`](flake.lock) | Environnement de développement Nix verrouillé |
 | [`.github/workflows/exam.yml`](.github/workflows/exam.yml) | Reproduction automatique et dépôt des preuves |
+| [`.github/workflows/release.yml`](.github/workflows/release.yml) | Publication versionnée des deux images et de la release |
 | [`archive/rust-notes-prototype/`](archive/rust-notes-prototype/) | Prototype Rust antérieur, conservé comme historique de conception |
 
 L’édition Python de `exam/` est le livrable évalué. Les documents du prototype Rust archivé décrivent un autre périmètre et ne servent pas de preuve pour les résultats ci-dessus. Les limites techniques de l’édition présentée sont détaillées dans le [rapport](exam/REPORT-FR.md#interprétation-et-limites).

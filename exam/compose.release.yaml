@@ -1,0 +1,17 @@
+name: casefile-packages
+services:
+  before:
+    image: ghcr.io/anouarmohamed/casefile-api-before:${CASEFILE_VERSION:-1.0.0}
+    volumes:
+      - before-data:/data
+    ports:
+      - "127.0.0.1:18080:8000"
+  after:
+    image: ghcr.io/anouarmohamed/casefile-api-after:${CASEFILE_VERSION:-1.0.0}
+    volumes:
+      - after-data:/data
+    ports:
+      - "127.0.0.1:18081:8000"
+volumes:
+  before-data:
+  after-data:
