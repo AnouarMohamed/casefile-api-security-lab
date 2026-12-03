@@ -23,8 +23,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Rust toolchain and cache Cargo
+      - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
 
       - name: Cache Cargo registry and build artifacts
         uses: Swatinem/rust-cache@v2
