@@ -53,15 +53,5 @@ Sans Nix, utiliser `bash exam/reproduce.sh` avec Docker Compose, Python 3, Node.
 4. Montrer [les données JSON](reports/exam/evidence.json), [les résultats Bruno avant](reports/exam/bruno-before.json), [les résultats Bruno après](reports/exam/bruno-after.json) et [le manifeste SHA-256](reports/exam/manifest.json).
 5. Suivre le [guide de soutenance](exam/DEFENSE-FR.md) et ouvrir la dernière exécution du [workflow CI](https://github.com/AnouarMohamed/casefile-api-security-lab/actions/workflows/exam.yml) pour récupérer l’artefact de preuve correspondant au commit présenté.
 
-## Structure du dépôt
-
-| Chemin | Contenu |
-| --- | --- |
-| [`exam/`](exam/) | API, Docker, Bruno, comparateur, scripts et documentation de l’édition présentée |
-| [`reports/exam/`](reports/exam/) | Instantané des preuves HTTP, captures réelles et manifeste |
-| [`flake.nix`](flake.nix) et [`flake.lock`](flake.lock) | Environnement de développement Nix verrouillé |
-| [`.github/workflows/exam.yml`](.github/workflows/exam.yml) | Reproduction automatique et dépôt des preuves |
-| [`.github/workflows/release.yml`](.github/workflows/release.yml) | Publication versionnée des deux images et de la release |
-| [`archive/rust-notes-prototype/`](archive/rust-notes-prototype/) | Prototype Rust antérieur, conservé comme historique de conception |
 
 L’édition Python de `exam/` est le livrable évalué. Les documents du prototype Rust archivé décrivent un autre périmètre et ne servent pas de preuve pour les résultats ci-dessus. Les limites techniques de l’édition présentée sont détaillées dans le [rapport](exam/REPORT-FR.md#interprétation-et-limites).
