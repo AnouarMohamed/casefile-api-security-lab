@@ -3,8 +3,14 @@ name: Rust
 on:
   push:
     branches: ["main"]
+    paths:
+      - 'archive/rust-notes-prototype/**'
+      - '.github/workflows/rust.yml'
   pull_request:
     branches: ["main"]
+    paths:
+      - 'archive/rust-notes-prototype/**'
+      - '.github/workflows/rust.yml'
 
 env:
   CARGO_TERM_COLOR: always
@@ -16,6 +22,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: archive/rust-notes-prototype
 
     steps:
       - name: Checkout repository
@@ -30,6 +40,8 @@ jobs:
 
       - name: Cache Cargo registry and build artifacts
         uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: archive/rust-notes-prototype
 
       - name: Check formatting
         run: cargo fmt -- --check
