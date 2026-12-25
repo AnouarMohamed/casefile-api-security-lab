@@ -52,3 +52,37 @@ impl From<sqlx::Error> for AppError {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{AppError, IntoResponse, StatusCode};
+
+    #[test]
+    fn missing_row_returns_not_found() {
+        let error = AppError::from(sqlx::Error::RowNotFound);
+        assert_eq!(error.into_response().status(), StatusCode::NOT_FOUND);
+    }
+
+    #[test]
+    fn authentication_and_permission_errors_have_distinct_statuses() {
+        let unauthorized = AppError::Unauthorized.into_response();
+        let forbidden = AppError::Forbidden.into_response();
+        assert_eq!(unauthorized.status(), StatusCode::UNAUTHORIZED);
+        assert_eq!(forbidden.status(), StatusCode::FORBIDDEN);
+    }
+
+    #[test]
+    fn invalid_input_returns_client_errors() {
+        let cases = [
+            (AppError::BadRequest(String::new()), StatusCode::BAD_REQUEST),
+            (AppError::Conflict(String::new()), StatusCode::CONFLICT),
+            (
+                AppError::Validation(String::new()),
+                StatusCode::UNPROCESSABLE_ENTITY,
+            ),
+        ];
+        for (error, expected) in cases {
+            assert_eq!(error.into_response().status(), expected);
+        }
+    }
+}

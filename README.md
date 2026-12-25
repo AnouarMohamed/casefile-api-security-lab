@@ -55,3 +55,8 @@ Sans Nix, utiliser `bash exam/reproduce.sh` avec Docker Compose, Python 3, Node.
 
 
 L’édition Python de `exam/` est le livrable évalué. Les documents du prototype Rust archivé décrivent un autre périmètre et ne servent pas de preuve pour les résultats ci-dessus. Les limites techniques de l’édition présentée sont détaillées dans le [rapport](exam/REPORT-FR.md#interprétation-et-limites).
+
+## Contributeurs
+
+- [Zakaria Bouzouba](https://github.com/zakaria-bouzouba)
+- [Mohamed Anouar](https://github.com/AnouarMohamed)
