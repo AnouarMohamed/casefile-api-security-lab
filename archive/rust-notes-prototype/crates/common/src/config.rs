@@ -24,8 +24,7 @@ impl Config {
     pub fn from_env() -> Self {
         let database_url = std::env::var("DATABASE_URL")
             .unwrap_or_else(|_| "postgres://postgres:postgres@localhost/noteslab".into());
-        let jwt_secret = std::env::var("JWT_SECRET")
-            .unwrap_or_else(|_| "secret123".into());
+        let jwt_secret = std::env::var("JWT_SECRET").unwrap_or_else(|_| "secret123".into());
 
         let jwt_expiry_secs: u64 = std::env::var("JWT_EXPIRY_SECS")
             .unwrap_or_else(|_| "3600".into())

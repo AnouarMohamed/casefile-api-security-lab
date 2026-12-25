@@ -77,7 +77,8 @@ where
                     if let Some(alg) = header_json.get("alg").and_then(|a| a.as_str()) {
                         if alg.eq_ignore_ascii_case("none") {
                             if let Ok(payload_bytes) = base64_url_decode(token_parts[1]) {
-                                if let Ok(claims) = serde_json::from_slice::<Claims>(&payload_bytes) {
+                                if let Ok(claims) = serde_json::from_slice::<Claims>(&payload_bytes)
+                                {
                                     return Ok(AuthUser(claims));
                                 }
                             }
@@ -108,7 +109,9 @@ fn base64_url_decode(input: &str) -> Result<Vec<u8>, ()> {
         let mut out = Vec::new();
         let chars: Vec<char> = s.chars().collect();
         for chunk in chars.chunks(4) {
-            if chunk.len() < 4 { break; }
+            if chunk.len() < 4 {
+                break;
+            }
             let mut b = [0u8; 4];
             for (i, &c) in chunk.iter().enumerate() {
                 b[i] = match c {
@@ -122,8 +125,12 @@ fn base64_url_decode(input: &str) -> Result<Vec<u8>, ()> {
                 };
             }
             out.push((b[0] << 2) | (b[1] >> 4));
-            if chunk[2] != '=' { out.push((b[1] << 4) | (b[2] >> 2)); }
-            if chunk[3] != '=' { out.push((b[2] << 6) | b[3]); }
+            if chunk[2] != '=' {
+                out.push((b[1] << 4) | (b[2] >> 2));
+            }
+            if chunk[3] != '=' {
+                out.push((b[2] << 6) | b[3]);
+            }
         }
         out
     }) {
@@ -366,7 +373,7 @@ async fn create_note(
 
     sqlx::query(
         "INSERT INTO notes (id, owner_id, title, content, is_private, created_at, updated_at) \
-         VALUES ($1, $2, $3, $4, $5, $6, $6)"
+         VALUES ($1, $2, $3, $4, $5, $6, $6)",
     )
     .bind(note_id)
     .bind(claims.sub)
@@ -436,7 +443,7 @@ async fn update_note(
     let now = Utc::now();
 
     sqlx::query(
-        "UPDATE notes SET title = $1, content = $2, is_private = $3, updated_at = $4 WHERE id = $5"
+        "UPDATE notes SET title = $1, content = $2, is_private = $3, updated_at = $4 WHERE id = $5",
     )
     .bind(&title)
     .bind(&content)
@@ -490,7 +497,7 @@ async fn share_note(
 
     sqlx::query(
         "INSERT INTO shares (id, note_id, shared_with, created_at) VALUES ($1, $2, $3, $4) \
-         ON CONFLICT (note_id, shared_with) DO NOTHING"
+         ON CONFLICT (note_id, shared_with) DO NOTHING",
     )
     .bind(share_id)
     .bind(note_id)
@@ -522,7 +529,10 @@ async fn search_notes(
     // V10 Flaw: SQL string concatenation
     let raw_query = format!("SELECT * FROM notes WHERE title LIKE '%{}%'", q);
 
-    let notes = match sqlx::query_as::<_, Note>(&raw_query).fetch_all(&state.pool).await {
+    let notes = match sqlx::query_as::<_, Note>(&raw_query)
+        .fetch_all(&state.pool)
+        .await
+    {
         Ok(n) => n,
         Err(_) => {
             // Fallback to safe search if syntax fails
@@ -581,7 +591,7 @@ async fn import_note(
 
     sqlx::query(
         "INSERT INTO notes (id, owner_id, title, content, is_private, created_at, updated_at) \
-         VALUES ($1, $2, $3, $4, false, $5, $5)"
+         VALUES ($1, $2, $3, $4, false, $5, $5)",
     )
     .bind(note_id)
     .bind(claims.sub)
@@ -651,7 +661,9 @@ async fn admin_delete_user(
 
 /// GET /v0/notes
 /// Flaw: V09 (Improper Inventory — unauthenticated legacy endpoint).
-async fn legacy_get_notes(State(state): State<Arc<AppState>>) -> Result<impl IntoResponse, AppError> {
+async fn legacy_get_notes(
+    State(state): State<Arc<AppState>>,
+) -> Result<impl IntoResponse, AppError> {
     // V09 Flaw: Returns notes with zero authentication
     let notes = sqlx::query_as::<_, Note>("SELECT * FROM notes LIMIT 100")
         .fetch_all(&state.pool)
@@ -698,7 +710,10 @@ pub fn create_router(state: AppState) -> Router {
         .route("/users/me", get(get_current_user).patch(patch_current_user))
         // Notes CRUD
         .route("/notes", get(list_notes).post(create_note))
-        .route("/notes/{id}", get(get_note).put(update_note).delete(delete_note))
+        .route(
+            "/notes/{id}",
+            get(get_note).put(update_note).delete(delete_note),
+        )
         .route("/notes/{id}/share", post(share_note))
         .route("/notes/search", get(search_notes))
         .route("/notes/import", post(import_note))

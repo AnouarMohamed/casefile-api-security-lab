@@ -62,10 +62,16 @@ impl AppState {
     }
 
     /// F11: Record security event in audit_log.
-    pub async fn log_audit(&self, user_id: Option<Uuid>, action: &str, resource: &str, resource_id: Option<Uuid>) {
+    pub async fn log_audit(
+        &self,
+        user_id: Option<Uuid>,
+        action: &str,
+        resource: &str,
+        resource_id: Option<Uuid>,
+    ) {
         let _ = sqlx::query(
             "INSERT INTO audit_log (id, user_id, action, resource, resource_id, created_at) \
-             VALUES ($1, $2, $3, $4, $5, now())"
+             VALUES ($1, $2, $3, $4, $5, now())",
         )
         .bind(Uuid::new_v4())
         .bind(user_id)
@@ -185,7 +191,9 @@ async fn register(
     .execute(&state.pool)
     .await?;
 
-    state.log_audit(Some(user_id), "USER_REGISTERED", "users", Some(user_id)).await;
+    state
+        .log_audit(Some(user_id), "USER_REGISTERED", "users", Some(user_id))
+        .await;
 
     let public_user = UserPublic {
         id: user_id,
@@ -207,7 +215,9 @@ async fn login(
 ) -> Result<impl IntoResponse, AppError> {
     // F02: Enforce rate limit (5 attempts per 10 seconds)
     if !state.check_login_rate_limit(&body.username) {
-        return Err(AppError::Validation("Too many failed requests. Please try again later.".into()));
+        return Err(AppError::Validation(
+            "Too many failed requests. Please try again later.".into(),
+        ));
     }
 
     let user = sqlx::query_as::<_, User>("SELECT * FROM users WHERE username = $1")
@@ -237,12 +247,16 @@ async fn login(
     };
 
     if !password_valid {
-        state.log_audit(Some(user.id), "FAILED_LOGIN", "auth", None).await;
+        state
+            .log_audit(Some(user.id), "FAILED_LOGIN", "auth", None)
+            .await;
         // F02: Generic error message — prevents user enumeration!
         return Err(AppError::Unauthorized);
     }
 
-    state.log_audit(Some(user.id), "SUCCESSFUL_LOGIN", "auth", None).await;
+    state
+        .log_audit(Some(user.id), "SUCCESSFUL_LOGIN", "auth", None)
+        .await;
 
     let exp = Utc::now().timestamp() + 3600;
     let claims = Claims {
@@ -398,7 +412,7 @@ async fn create_note(
 
     sqlx::query(
         "INSERT INTO notes (id, owner_id, title, content, is_private, created_at, updated_at) \
-         VALUES ($1, $2, $3, $4, $5, $6, $6)"
+         VALUES ($1, $2, $3, $4, $5, $6, $6)",
     )
     .bind(note_id)
     .bind(claims.sub)
@@ -409,7 +423,9 @@ async fn create_note(
     .execute(&state.pool)
     .await?;
 
-    state.log_audit(Some(claims.sub), "NOTE_CREATED", "notes", Some(note_id)).await;
+    state
+        .log_audit(Some(claims.sub), "NOTE_CREATED", "notes", Some(note_id))
+        .await;
 
     Ok((
         StatusCode::CREATED,
@@ -492,7 +508,7 @@ async fn update_note(
     let now = Utc::now();
 
     sqlx::query(
-        "UPDATE notes SET title = $1, content = $2, is_private = $3, updated_at = $4 WHERE id = $5"
+        "UPDATE notes SET title = $1, content = $2, is_private = $3, updated_at = $4 WHERE id = $5",
     )
     .bind(&title)
     .bind(&content)
@@ -535,7 +551,9 @@ async fn delete_note(
         .execute(&state.pool)
         .await?;
 
-    state.log_audit(Some(claims.sub), "NOTE_DELETED", "notes", Some(note_id)).await;
+    state
+        .log_audit(Some(claims.sub), "NOTE_DELETED", "notes", Some(note_id))
+        .await;
 
     Ok(StatusCode::NO_CONTENT)
 }
@@ -564,7 +582,7 @@ async fn share_note(
 
     sqlx::query(
         "INSERT INTO shares (id, note_id, shared_with, created_at) VALUES ($1, $2, $3, $4) \
-         ON CONFLICT (note_id, shared_with) DO NOTHING"
+         ON CONFLICT (note_id, shared_with) DO NOTHING",
     )
     .bind(share_id)
     .bind(note_id)
@@ -573,7 +591,9 @@ async fn share_note(
     .execute(&state.pool)
     .await?;
 
-    state.log_audit(Some(claims.sub), "NOTE_SHARED", "notes", Some(note_id)).await;
+    state
+        .log_audit(Some(claims.sub), "NOTE_SHARED", "notes", Some(note_id))
+        .await;
 
     Ok((
         StatusCode::CREATED,
@@ -643,7 +663,9 @@ async fn import_note(
 
     // F07: Enforce HTTP/HTTPS schemes only
     if parsed_url.scheme() != "http" && parsed_url.scheme() != "https" {
-        return Err(AppError::BadRequest("Only http and https protocols are supported".into()));
+        return Err(AppError::BadRequest(
+            "Only http and https protocols are supported".into(),
+        ));
     }
 
     let host = parsed_url
@@ -653,10 +675,14 @@ async fn import_note(
     // F07: Resolve DNS and validate IP address
     if let Ok(ip) = host.parse::<IpAddr>() {
         if is_private_or_restricted(&ip) {
-            return Err(AppError::BadRequest("Requests to private or loopback addresses are blocked".into()));
+            return Err(AppError::BadRequest(
+                "Requests to private or loopback addresses are blocked".into(),
+            ));
         }
     } else if host.eq_ignore_ascii_case("localhost") {
-        return Err(AppError::BadRequest("Requests to localhost are blocked".into()));
+        return Err(AppError::BadRequest(
+            "Requests to localhost are blocked".into(),
+        ));
     }
 
     let client = reqwest::Client::builder()
@@ -680,7 +706,7 @@ async fn import_note(
 
     sqlx::query(
         "INSERT INTO notes (id, owner_id, title, content, is_private, created_at, updated_at) \
-         VALUES ($1, $2, $3, $4, false, $5, $5)"
+         VALUES ($1, $2, $3, $4, false, $5, $5)",
     )
     .bind(note_id)
     .bind(claims.sub)
@@ -757,7 +783,14 @@ async fn admin_delete_user(
         return Err(AppError::NotFound);
     }
 
-    state.log_audit(Some(admin.sub), "USER_DELETED_BY_ADMIN", "users", Some(user_id)).await;
+    state
+        .log_audit(
+            Some(admin.sub),
+            "USER_DELETED_BY_ADMIN",
+            "users",
+            Some(user_id),
+        )
+        .await;
 
     Ok(StatusCode::NO_CONTENT)
 }
@@ -776,7 +809,10 @@ pub fn create_router(state: AppState) -> Router {
         .route("/users/me", get(get_current_user).patch(patch_current_user))
         // Notes CRUD
         .route("/notes", get(list_notes).post(create_note))
-        .route("/notes/{id}", get(get_note).put(update_note).delete(delete_note))
+        .route(
+            "/notes/{id}",
+            get(get_note).put(update_note).delete(delete_note),
+        )
         .route("/notes/{id}/share", post(share_note))
         .route("/notes/search", get(search_notes))
         .route("/notes/import", post(import_note))
